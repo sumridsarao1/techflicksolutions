@@ -1,0 +1,104 @@
+{
+  "skills": [
+    {
+      "category": "Cloud & DevOps",
+      "items": [
+        "Cloud infrastructure setup",
+        "CI/CD and deployment automation",
+        "Monitoring and backups",
+        "Cloud cost and architecture reviews"
+      ],
+      "discipline": "IT services"
+    },
+    {
+      "category": "Application Development",
+      "items": [
+        "Custom web applications",
+        "Internal business tools",
+        "API and system integrations",
+        "Maintenance and support"
+      ],
+      "discipline": "IT services"
+    },
+    {
+      "category": "AI & Automation",
+      "items": [
+        "AI feature integration",
+        "Workflow automation",
+        "Process mapping and handoffs",
+        "Human review and guardrails"
+      ],
+      "discipline": "IT services"
+    },
+    {
+      "category": "Websites & Ecommerce",
+      "items": [
+        "Responsive marketing websites",
+        "Ecommerce storefronts",
+        "Catalog and checkout setup",
+        "Analytics and tracking"
+      ],
+      "discipline": "IT services"
+    },
+    {
+      "category": "IT Consultancy",
+      "items": [
+        "Technology roadmaps",
+        "Vendor and stack evaluation",
+        "Project scoping and planning",
+        "Risk and quick-win reviews"
+      ],
+      "discipline": "IT services"
+    },
+    {
+      "category": "Paid Media",
+      "items": [
+        "Meta Ads Manager",
+        "Google Ads",
+        "LinkedIn Ads",
+        "TikTok for Business",
+        "Pinterest Ads"
+      ],
+      "discipline": "Digital marketing"
+    },
+    {
+      "category": "Tracking & Analytics",
+      "items": [
+        "Google Analytics 4",
+        "Meta Conversions API",
+        "Looker Studio",
+        "Custom event tracking",
+        "Spreadsheet automation"
+      ],
+      "discipline": "Digital marketing"
+    },
+    {
+      "category": "Creative & Conversion",
+      "items": [
+        "A/B testing frameworks",
+        "Landing page optimization",
+        "Retargeting funnel builds",
+        "Creative fatigue management",
+        "Ad copy frameworks"
+      ],
+      "discipline": "Digital marketing"
+    }
+  ],
+  "certifications": [
+    {
+      "name": "Meta Certified Digital Marketing Professional",
+      "issuer": "Meta Business Academy",
+      "year": 2024
+    },
+    {
+      "name": "Google Ads Search Certification",
+      "issuer": "Google",
+      "year": 2024
+    }
+  ],
+  "experienceSummary": {
+    "yearsActive": 10,
+    "clientsServed": 60,
+    "totalManagementBudget": "$5M+"
+  }
+}

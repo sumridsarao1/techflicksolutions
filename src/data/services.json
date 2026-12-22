@@ -1,0 +1,169 @@
+{
+  "services": [
+    {
+      "id": 1,
+      "slug": "cloud-and-devops",
+      "title": "Cloud & DevOps",
+      "icon": "cloud",
+      "description": "Cloud infrastructure, deployment pipelines, and day-to-day operations your team can rely on.",
+      "detailedDescription": "We help teams set up, migrate, and maintain cloud infrastructure without overcomplicating it. That includes environment design, deployment pipelines, monitoring, backups, and practical cost controls.\n\nWhether you are launching a new product or stabilizing an existing system, we focus on reliable releases and clear ownership.",
+      "problemSolved": "Slow or fragile releases, unclear hosting costs, manual deployments, and infrastructure that becomes harder to maintain as the team grows.",
+      "howExecuted": "We review your current setup, design a practical cloud architecture, automate build and deployment pipelines, and put monitoring, backups, and cost reviews in place.",
+      "valueDelivered": "More reliable releases, fewer manual operations, clearer cost visibility, and infrastructure that can scale with the business."
+    },
+    {
+      "id": 2,
+      "slug": "application-development",
+      "title": "Application Development",
+      "icon": "code-2",
+      "description": "Custom web applications and internal tools built around how your business actually works.",
+      "detailedDescription": "We build custom web applications and internal tools around the way your team already works. Projects start with a small, useful release, then improve in short iterations.\n\nWe choose maintainable technology, integrate with the tools you already use, and document the handover so your team is not dependent on us forever.",
+      "problemSolved": "Off-the-shelf tools that do not fit the workflow, spreadsheet processes that break at scale, and ideas that never make it past the planning stage.",
+      "howExecuted": "We scope the smallest useful version, choose a maintainable stack, build in short iterations, and hand over documentation and support so the team can keep improving it.",
+      "valueDelivered": "Software that fits your operations, fewer manual workarounds, and a maintainable codebase your team can build on."
+    },
+    {
+      "id": 3,
+      "slug": "ai-solutions",
+      "title": "AI Solutions",
+      "icon": "bot",
+      "description": "Practical AI features and assistants that reduce manual work and speed up routine tasks.",
+      "detailedDescription": "We focus on practical AI use cases that save time or improve service, not experiments with no owner. Common work includes assistants, document processing, and support or sales workflow support.\n\nEvery solution is tested against real tasks, connected to existing tools, and kept under human review where accuracy matters.",
+      "problemSolved": "Repetitive support and admin work, slow document or data handling, and pressure to use AI without a clear use case that pays off.",
+      "howExecuted": "We identify a focused use case, test it against real workflows, connect it to your existing tools, and add review steps and guardrails where they matter.",
+      "valueDelivered": "Faster response and processing time, less repetitive admin work, and AI tools that fit existing processes with clear oversight."
+    },
+    {
+      "id": 4,
+      "slug": "workflow-automation",
+      "title": "Workflow Automation",
+      "icon": "workflow",
+      "description": "Connected systems and automated handoffs that remove repetitive manual steps.",
+      "detailedDescription": "We map the steps your team repeats every day, remove unnecessary handoffs, and connect the tools you already use. Automation is added where it removes real work and keeps people informed.\n\nWe build in alerts, exception handling, and simple ownership so the process stays reliable as the business changes.",
+      "problemSolved": "Data re-entered across tools, leads or requests lost between teams, and status updates that depend on manual follow-up.",
+      "howExecuted": "We map the current process, remove unnecessary steps, connect the tools your team already uses, and automate handoffs with alerts and exception handling.",
+      "valueDelivered": "Less manual data entry, faster handoffs, fewer missed tasks, and a process the team can see and improve."
+    },
+    {
+      "id": 5,
+      "slug": "website-development",
+      "title": "Website Development",
+      "icon": "globe",
+      "description": "Fast, accessible marketing websites built to explain your offer and turn visitors into enquiries.",
+      "detailedDescription": "We design and build fast, accessible websites that explain what you do and make it easy for visitors to get in touch. Each site is responsive, easy to update, and set up with basic analytics.\n\nWe start with your offer and page structure, then build clean pages with clear calls to action and a straightforward content workflow.",
+      "problemSolved": "Outdated websites that do not work well on mobile, slow pages that lose visitors, and content that is hard for the team to update.",
+      "howExecuted": "We clarify the pages and message first, build a responsive site with clean performance and accessibility, and set up basic analytics and lead capture.",
+      "valueDelivered": "A clear, fast website the team can update, with tracking in place to see which pages turn visitors into enquiries."
+    },
+    {
+      "id": 6,
+      "slug": "ecommerce-solutions",
+      "title": "Ecommerce Solutions",
+      "icon": "shopping-cart",
+      "description": "Ecommerce storefronts and supporting integrations that make it easier to list, sell, and fulfill.",
+      "detailedDescription": "We set up or improve ecommerce storefronts so products are easy to find, checkout is simple, and order operations are manageable. We also connect the surrounding tools your team relies on.\n\nWork can include catalog structure, product pages, payments, shipping, email, analytics, and testing the full buying journey before launch.",
+      "problemSolved": "Clunky product pages, slow checkout paths, manual catalog and order tasks, and disconnected payments, shipping, or email tools.",
+      "howExecuted": "We set up or improve the storefront, structure the catalog and checkout flow, connect payments, shipping, email, and analytics, and test the buying journey before launch.",
+      "valueDelivered": "A smoother path from product view to purchase, less manual order handling, and reliable tracking of storefront performance."
+    },
+    {
+      "id": 7,
+      "slug": "it-consultancy",
+      "title": "IT Consultancy",
+      "icon": "compass",
+      "description": "Independent advice on technology choices, priorities, and roadmaps before you commit budget.",
+      "detailedDescription": "We provide independent technology advice before you commit time or budget. Engagements can cover a current-state review, vendor and stack comparison, project scoping, or a prioritized roadmap.\n\nYou get clear options, trade-offs, and next steps that fit your team, not a generic technology wish list.",
+      "problemSolved": "Unclear technology decisions, projects that drift in scope, vendor choices without context, and roadmaps that are not tied to business priorities.",
+      "howExecuted": "We review your current systems and goals, define the risks and quick wins, and produce a prioritized roadmap with clear options, effort, and next steps.",
+      "valueDelivered": "Clear technology priorities, better-informed purchasing and build decisions, and a practical roadmap your team can act on."
+    },
+    {
+      "id": 8,
+      "slug": "social-media-marketing",
+      "title": "Social Media Marketing",
+      "icon": "instagram",
+      "description": "Organic social planning and publishing that keeps your brand visible and your audience engaged.",
+      "detailedDescription": "We plan and run your organic social presence across the channels that fit your audience. That includes content themes, a publishing calendar, post production, and community replies.\n\nWe review what people respond to and adjust the mix over time, with paid promotion only where it supports a clear goal.",
+      "problemSolved": "Irregular posting, inconsistent brand voice, low engagement from the right audience, and no clear view of which content is worth the effort.",
+      "howExecuted": "We agree on the channels and content themes, build a practical publishing calendar, produce and schedule posts, and review performance to adjust the mix.",
+      "valueDelivered": "A consistent social presence, clearer content priorities, and a better view of what your audience responds to."
+    },
+    {
+      "id": 9,
+      "slug": "performance-marketing",
+      "title": "Performance Marketing",
+      "icon": "target",
+      "description": "Cross-channel paid campaigns planned and measured against a single view of cost and return.",
+      "detailedDescription": "We plan and manage paid campaigns across channels, then review performance against the benchmarks that matter to the business. The work covers budget allocation, conversion tracking, testing, and reporting.\n\nWe focus on clean measurement first, so budget decisions are based on what is actually contributing to enquiries or sales.",
+      "problemSolved": "Ad spend spread across channels with no clear picture of what works, unreliable tracking, and reporting that does not connect to business results.",
+      "howExecuted": "We set up or review conversion tracking, define the target cost and volume, allocate budget across channels, and run a regular test and review cycle.",
+      "valueDelivered": "Clearer measurement, better-informed budget decisions, and a repeatable process for improving campaign performance."
+    },
+    {
+      "id": 10,
+      "slug": "meta-ads-management",
+      "title": "Meta Ads Management",
+      "icon": "share-2",
+      "description": "Campaign planning, creative testing, and reporting for Facebook and Instagram ads.",
+      "detailedDescription": "We manage campaigns on Facebook and Instagram, from account structure and audience setup to creative testing, budget pacing, and reporting.\n\nOur work follows platform policy and focuses on creative and audience improvements that can be tested and measured.",
+      "problemSolved": "Campaigns that stop performing once creative fatigues, wasted spend from weak audience setup, and unclear reporting on what drove results.",
+      "howExecuted": "We review the account and tracking, structure campaigns around clear goals, test fresh creative and audience combinations, and report on cost per result.",
+      "valueDelivered": "More consistent campaign testing, less spend on underperforming creative, and clearer reporting on cost and outcomes."
+    },
+    {
+      "id": 11,
+      "slug": "google-ads-management",
+      "title": "Google Ads Management",
+      "icon": "search",
+      "description": "Search and YouTube campaigns focused on high-intent demand and clean measurement.",
+      "detailedDescription": "We plan and manage Google Ads campaigns around the searches and audiences most likely to convert. That includes keyword and negative keyword management, ad copy, landing page feedback, and bid strategy reviews.\n\nRecommendations are based on conversion data, not just click volume.",
+      "problemSolved": "High cost per click with few conversions, wasted spend on irrelevant search terms, and unclear conversion tracking.",
+      "howExecuted": "We review search terms and conversion data, tighten keywords and negatives, test ad copy, review bid strategies, and report on cost per qualified conversion.",
+      "valueDelivered": "More relevant traffic from high-intent searches, less waste on unqualified clicks, and clearer reporting on cost per conversion."
+    },
+    {
+      "id": 12,
+      "slug": "lead-generation",
+      "title": "Lead Generation",
+      "icon": "mail",
+      "description": "Lead capture and follow-up workflows that connect marketing activity to sales follow-up.",
+      "detailedDescription": "We design lead capture and follow-up workflows that make it easy for prospects to enquire and for your team to respond. Work can cover landing pages, forms, lead routing, email follow-up, and CRM handoff.\n\nWe define what counts as a qualified lead before we start, so quality is reviewed alongside volume.",
+      "problemSolved": "Leads that sit in inboxes, slow follow-up, inconsistent lead quality, and no clear view of which sources produce real opportunities.",
+      "howExecuted": "We define a qualified lead, build the capture and routing flow, set up email follow-up, and review source quality with your sales team.",
+      "valueDelivered": "Faster follow-up, fewer leads lost between tools, and a clearer view of which sources produce qualified opportunities."
+    },
+    {
+      "id": 13,
+      "slug": "marketing-strategy",
+      "title": "Marketing Strategy",
+      "icon": "lightbulb",
+      "description": "A practical plan for channels, budget, messaging, and measurement tied to your business goals.",
+      "detailedDescription": "We turn business goals into a marketing plan that a small team can actually run. That covers audience and offer review, channel mix, budget allocation, messaging, and measurement.\n\nYou get a written plan with priorities, owners, and review points, not a list of tactics.",
+      "problemSolved": "Marketing activity that is not tied to business goals, unclear channel priorities, and no agreed way to judge whether the plan is working.",
+      "howExecuted": "We review your goals, customers, and current activity, agree on priorities, choose the channels and budget split, and document the plan with measures and review dates.",
+      "valueDelivered": "A clear marketing plan, agreed priorities, and a practical way to judge progress."
+    },
+    {
+      "id": 14,
+      "slug": "campaign-optimization",
+      "title": "Campaign Optimization & Analytics",
+      "icon": "trending-up",
+      "description": "Tracking, testing, and reporting improvements that help you see what is working and act on it.",
+      "detailedDescription": "We improve the measurement and testing behind your campaigns. Work can cover conversion tracking, dashboards, landing page tests, creative and audience tests, and structured reporting.\n\nWe focus on finding the few changes that make a real difference, then checking the results before scaling them.",
+      "problemSolved": "Campaigns that plateau, unclear conversion tracking, decisions based on incomplete reporting, and tests that do not produce reliable answers.",
+      "howExecuted": "We audit tracking and reporting, agree on the main question to answer, run structured tests, and turn the findings into clear budget and creative decisions.",
+      "valueDelivered": "More reliable reporting, better evidence for campaign decisions, and a repeatable testing routine."
+    },
+    {
+      "id": 15,
+      "slug": "content-strategy",
+      "title": "Content Strategy",
+      "icon": "file-text",
+      "description": "Content themes and formats planned around specific audience questions and business goals.",
+      "detailedDescription": "We plan content around the questions your audience is asking and the actions you want them to take. Work can include topic planning, format choices, a production calendar, and repurposing across web and social.\n\nEvery topic is tied to a purpose, so the team knows why it is being made and what to measure.",
+      "problemSolved": "Content produced without a clear purpose, topics that do not connect to customer questions, and no view of which content contributes to enquiries.",
+      "howExecuted": "We research audience questions, group topics by intent, choose the formats and channels, and build a calendar with a purpose and measure for each piece.",
+      "valueDelivered": "Content tied to clear goals, a repeatable production calendar, and a better view of which topics contribute to enquiries."
+    }
+  ]
+}

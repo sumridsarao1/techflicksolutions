@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="64x64" href="/favicon-64.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="description" content="Techflick Solutions provides IT services and digital marketing: cloud and DevOps, application development, AI solutions, workflow automation, websites, ecommerce, IT consultancy, and paid media." />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0B0E18" />
+    <link rel="canonical" href="__SITE_URL__" />
+    <meta name="robots" content="index, follow" />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo:wght@100..900&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Techflick Solutions" />
+    <meta property="og:url" content="__SITE_URL__" />
+    <meta property="og:title" content="Techflick Solutions | IT Services and Digital Marketing" />
+    <meta property="og:description" content="IT services and digital marketing for growing businesses. Cloud, applications, AI, automation, websites, ecommerce, IT consultancy, and paid media." />
+    <meta property="og:image" content="__SITE_URL__og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Techflick Solutions: IT services and digital marketing for growing businesses." />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Techflick Solutions | IT Services and Digital Marketing" />
+    <meta name="twitter:description" content="IT services and digital marketing for growing businesses. Cloud, applications, AI, automation, websites, ecommerce, IT consultancy, and paid media." />
+    <meta name="twitter:image" content="__SITE_URL__og-image.png" />
+    <meta name="twitter:image:alt" content="Techflick Solutions: IT services and digital marketing for growing businesses." />
+
+    <title>Techflick Solutions | IT Services and Digital Marketing</title>
+
+    <!-- Apply saved/system theme before render to avoid a flash -->
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('theme');
+          var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var theme = stored === 'light' || stored === 'dark' ? stored : (prefersDark ? 'dark' : 'light');
+          document.documentElement.dataset.theme = theme;
+          document.documentElement.style.colorScheme = theme;
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', theme === 'light' ? '#F6F7F9' : '#0B0E18');
+        } catch (e) {
+          document.documentElement.dataset.theme = 'dark';
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
