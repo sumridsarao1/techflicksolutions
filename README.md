@@ -73,17 +73,17 @@ The site uses a custom MUI theme with Archivo, cobalt primary actions, cool neut
 - **Home:** single-column hero, six-row service overview, featured Cloud Infrastructure & DevOps project, compact closing action.
 - **About:** working principles, capabilities accordions grouped by IT services and Digital marketing, handover checklist, and marketing certifications.
 - **Services:** all 15 services in two accordion groups, IT services and Digital marketing, with deep links and visible descriptions on mobile.
-- **Work:** URL-synced discipline filters and four selected client projects: two digital marketing and two IT.
+- **Work:** URL-synced discipline filters and six selected client projects: four digital marketing and two IT.
 - **Contact:** what happens next, MUI form with inline validation, indicative budget select, service interest checkboxes from `services.json`, and an honest mailto handoff.
 
 ## Content and Placeholders
 
-The portfolio presents four selected client projects, kept anonymous by sector, with implemented features and stack details rather than performance metrics.
+The portfolio presents six selected client projects, kept anonymous by sector, with implemented features and stack details rather than performance metrics.
 
 ### Fill before launch
 
 - `src/data/site.ts`: contact email and Instagram are configured; `phone` and `linkedin` are intentionally hidden until available. Empty or `example.com` values are hidden or disabled. The contact form prepares a `mailto:` draft only when the email passes `isConfigured`.
-- `src/data/portfolio.json`: four client projects, anonymous by sector, covering two digital marketing and two IT projects. Update copy if any project details change; do not add client names or unverified metrics.
+- `src/data/portfolio.json`: six client projects, anonymous by sector, covering four digital marketing and two IT projects. Update copy if any project details change; do not add client names or unverified metrics.
 - `src/data/skills.json`: confirm the certification details are accurate and current before publishing.
 
 ### How the content is modeled
@@ -91,7 +91,7 @@ The portfolio presents four selected client projects, kept anonymous by sector, 
 - Services and capabilities live in `src/data/services.json` and `src/data/skills.json`. Typed helpers in `src/data/services.ts` expose the service list and groups.
 - Work lives in one `work` array in `src/data/portfolio.json`, typed by `src/data/work.ts`. Each project has `discipline` (`it` or `marketing`), `category`, and `featured`, plus a problem, implemented features, delivery steps, observable outcomes, and a stack.
 - The Home featured section uses `EngagementBlueprint` for the featured project; the Work page uses it for the featured project and compact cards for the rest.
-- Work filters sync with `?discipline=it` and `?discipline=marketing`. The default view shows all four projects.
+- Work filters sync with `?discipline=it` and `?discipline=marketing`. The default view shows all six projects.
 
 ## Deployment
 

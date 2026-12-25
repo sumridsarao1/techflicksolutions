@@ -201,6 +201,106 @@
         "PostgreSQL",
         "Ubuntu"
       ]
+    },
+    {
+      "id": 5,
+      "slug": "seo-content-strategy",
+      "discipline": "marketing",
+      "category": "SEO & Content",
+      "featured": false,
+      "title": "SEO & Content Strategy for a B2B Services Firm",
+      "service": "Content Strategy",
+      "serviceSlug": "content-strategy",
+      "summary": "An SEO and content programme for a B2B services client, built around the questions buyers ask before shortlisting a provider.",
+      "problem": "The client ranked for its own name but rarely appeared for the problems it solved. Blog posts were published without keyword research, service pages lacked clear structure, and enquiries depended almost entirely on referrals.",
+      "implemented": [
+        "Keyword and search intent map covering service pages, comparison topics, and buyer questions",
+        "On-page SEO fixes across titles, headings, internal links, metadata, and service page schema",
+        "Editorial calendar with briefs for twelve long-form articles mapped to the buying journey",
+        "Rewritten service page copy structured around the offer and proof points",
+        "GA4 and Search Console reporting dashboard tracking queries, landing pages, and enquiries"
+      ],
+      "approach": [
+        {
+          "title": "Researched keywords and competitors",
+          "detail": "Mapped the terms buyers search at each stage of the journey and compared the client's pages against the results already ranking."
+        },
+        {
+          "title": "Fixed the on-page foundation",
+          "detail": "Updated titles, headings, internal links, metadata, and schema on the service pages before new content was published."
+        },
+        {
+          "title": "Built the editorial calendar and briefs",
+          "detail": "Planned twelve long-form articles around buyer questions and wrote a brief for each covering angle, keywords, structure, and call to action."
+        },
+        {
+          "title": "Set up measurement and reporting",
+          "detail": "Connected Search Console and GA4 to a Looker Studio dashboard so queries, landing pages, and enquiries could be reviewed together."
+        }
+      ],
+      "outcomes": [
+        "Service pages target the terms buyers actually search",
+        "A repeatable content pipeline with briefs ready for writers",
+        "Search Console and GA4 show which pages bring enquiries",
+        "Content covers the full journey from problem awareness to provider comparison"
+      ],
+      "stack": [
+        "Google Search Console",
+        "Google Analytics 4",
+        "Ahrefs",
+        "Looker Studio",
+        "WordPress"
+      ]
+    },
+    {
+      "id": 6,
+      "slug": "influencer-marketing-programme",
+      "discipline": "marketing",
+      "category": "Influencer Marketing",
+      "featured": false,
+      "title": "Influencer Marketing Programme for a Consumer Brand",
+      "service": "Social Media Marketing",
+      "serviceSlug": "social-media-marketing",
+      "summary": "An influencer marketing programme for a consumer brand, covering creator sourcing, campaign briefs, approval workflow, attribution, and reporting.",
+      "problem": "The client worked with creators ad hoc. Briefs were sent over chat, usage rights were unclear, content arrived late, and there was no record of which creators drove traffic or sales.",
+      "implemented": [
+        "Creator shortlist and vetting checklist based on audience fit, engagement quality, and brand safety",
+        "Campaign briefs and content shot lists for each creator tier, with clear deliverables and timelines",
+        "Shared approval tracker covering drafts, revisions, posting dates, and usage rights",
+        "Discount code and UTM link structure to attribute traffic and sales per creator",
+        "Post-campaign report template covering reach, engagement, clicks, and enquiries"
+      ],
+      "approach": [
+        {
+          "title": "Audited past creator activity",
+          "detail": "Reviewed previous collaborations to see which creator types and content formats matched the brand and its audience."
+        },
+        {
+          "title": "Built the creator shortlist and briefs",
+          "detail": "Vetted creators against audience fit, engagement quality, and brand safety, then wrote campaign briefs and shot lists for each tier."
+        },
+        {
+          "title": "Set up the approval and tracking workflow",
+          "detail": "Created a shared tracker for drafts, revisions, posting dates, and usage rights, with discount codes and UTM links assigned to each creator."
+        },
+        {
+          "title": "Reviewed and documented the campaign",
+          "detail": "Pulled reach, engagement, clicks, and enquiries into a standard report and noted which creator types and formats to repeat."
+        }
+      ],
+      "outcomes": [
+        "Every creator receives a written brief and deadline",
+        "Drafts, approvals, and usage rights are tracked in one place",
+        "Each creator's traffic and sales can be attributed with codes and UTM links",
+        "Post-campaign reviews follow a consistent report format"
+      ],
+      "stack": [
+        "Meta Business Suite",
+        "TikTok Creator Marketplace",
+        "Google Sheets",
+        "UTM builder",
+        "Canva"
+      ]
     }
   ]
 }
