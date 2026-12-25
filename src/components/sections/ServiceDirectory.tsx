@@ -59,7 +59,12 @@ export default function ServiceDirectory() {
     const slug = decodeURIComponent(hash.slice(1));
     if (slug && services.some((service) => service.slug === slug)) {
       setOpenSlug(slug);
-    } else if (!slug) {
+      const timer = window.setTimeout(() => {
+        document.getElementById(`service-header-${slug}`)?.focus({ preventScroll: true });
+      }, 0);
+      return () => window.clearTimeout(timer);
+    }
+    if (!slug) {
       setOpenSlug(null);
     }
   }, [hash]);

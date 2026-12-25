@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link as RouterLink, useLocation } from 'react-router-dom';
 import AppBar from '@mui/material/AppBar';
 import Box from '@mui/material/Box';
@@ -30,6 +30,8 @@ function isActiveRoute(pathname: string, href: string, end: boolean) {
 
 export default function Header() {
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const restoreFocusOnClose = useRef(false);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
   const { pathname } = useLocation();
   const { theme, toggleTheme } = useTheme();
   const muiTheme = useMuiTheme();
@@ -37,14 +39,35 @@ export default function Header() {
   const themeLabel = theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode';
 
   useEffect(() => {
+    restoreFocusOnClose.current = false;
     setDrawerOpen(false);
   }, [pathname]);
 
   useEffect(() => {
-    if (isDesktop) setDrawerOpen(false);
+    if (isDesktop) {
+      restoreFocusOnClose.current = false;
+      setDrawerOpen(false);
+    }
   }, [isDesktop]);
 
-  const closeDrawer = () => setDrawerOpen(false);
+  useEffect(() => {
+    if (drawerOpen || !restoreFocusOnClose.current) return;
+    const timer = window.setTimeout(() => {
+      restoreFocusOnClose.current = false;
+      menuButtonRef.current?.focus();
+    }, 300);
+    return () => window.clearTimeout(timer);
+  }, [drawerOpen]);
+
+  const closeDrawer = () => {
+    restoreFocusOnClose.current = false;
+    setDrawerOpen(false);
+  };
+
+  const closeDrawerAndRestoreFocus = () => {
+    restoreFocusOnClose.current = true;
+    setDrawerOpen(false);
+  };
 
   return (
     <>
@@ -68,12 +91,13 @@ export default function Header() {
                 alignItems: 'center',
                 gap: 1.25,
                 minHeight: 44,
+                minWidth: 0,
                 mr: 'auto',
                 color: 'text.primary',
                 textDecoration: 'none',
                 borderRadius: 2,
                 '&:focus-visible': {
-                  outline: `3px solid ${alpha(currentTheme.palette.primary.main, 0.36)}`,
+                  outline: `3px solid ${currentTheme.palette.primary.main}`,
                   outlineOffset: 4,
                 },
               })}
@@ -85,8 +109,9 @@ export default function Header() {
                   fontWeight: 700,
                   fontSize: { xs: '0.9375rem', sm: '1.0625rem' },
                   letterSpacing: '-0.025em',
-                  lineHeight: 1,
-                  whiteSpace: 'nowrap',
+                  lineHeight: 1.1,
+                  whiteSpace: 'normal',
+                  overflowWrap: 'anywhere',
                 }}
               >
                 {site.name}
@@ -130,7 +155,12 @@ export default function Header() {
               spacing={1}
               sx={{ display: { xs: 'none', md: 'flex' }, alignItems: 'center' }}
             >
-              <IconButton onClick={toggleTheme} aria-label={themeLabel} title={themeLabel}>
+              <IconButton
+                onClick={toggleTheme}
+                aria-label="Dark mode"
+                aria-pressed={theme === 'dark'}
+                title={themeLabel}
+              >
                 {theme === 'dark' ? <Sun size={18} aria-hidden="true" /> : <Moon size={18} aria-hidden="true" />}
               </IconButton>
               <Button variant="contained" component={RouterLink} to="/contact">
@@ -143,10 +173,16 @@ export default function Header() {
               spacing={0.75}
               sx={{ display: { xs: 'flex', md: 'none' }, alignItems: 'center' }}
             >
-              <IconButton onClick={toggleTheme} aria-label={themeLabel} title={themeLabel}>
+              <IconButton
+                onClick={toggleTheme}
+                aria-label="Dark mode"
+                aria-pressed={theme === 'dark'}
+                title={themeLabel}
+              >
                 {theme === 'dark' ? <Sun size={18} aria-hidden="true" /> : <Moon size={18} aria-hidden="true" />}
               </IconButton>
               <IconButton
+                ref={menuButtonRef}
                 aria-label="Open menu"
                 aria-expanded={drawerOpen}
                 aria-controls="mobile-navigation"
@@ -162,7 +198,7 @@ export default function Header() {
       <Drawer
         anchor="right"
         open={drawerOpen}
-        onClose={closeDrawer}
+        onClose={closeDrawerAndRestoreFocus}
         slotProps={{
           paper: {
             id: 'mobile-navigation',
@@ -182,7 +218,7 @@ export default function Header() {
                 {site.name}
               </Typography>
             </Stack>
-            <IconButton aria-label="Close menu" onClick={closeDrawer}>
+            <IconButton aria-label="Close menu" onClick={closeDrawerAndRestoreFocus}>
               <X size={20} aria-hidden="true" />
             </IconButton>
           </Stack>

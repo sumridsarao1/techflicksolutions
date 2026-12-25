@@ -6,10 +6,12 @@ declare module '@mui/material/styles' {
   interface Palette {
     tonal: string;
     tonalAccent: string;
+    controlBorder: string;
   }
   interface PaletteOptions {
     tonal?: string;
     tonalAccent?: string;
+    controlBorder?: string;
   }
 }
 
@@ -55,6 +57,7 @@ const lightPalette = {
     disabled: '#8A93A5',
   },
   divider: '#DCE2EC',
+  controlBorder: '#758093',
   success: {
     main: '#0E7A55',
     light: '#DDF3E9',
@@ -100,6 +103,7 @@ const darkPalette = {
     disabled: '#7B869C',
   },
   divider: '#252E44',
+  controlBorder: '#7B869C',
   success: {
     main: '#34D399',
     light: '#122C24',
@@ -143,6 +147,7 @@ export function buildTheme(mode: ThemeMode) {
         fontSize: 'clamp(2.25rem, 4.8vw, 3.5rem)',
         lineHeight: 1.06,
         letterSpacing: '-0.045em',
+        overflowWrap: 'anywhere',
       },
       h2: {
         fontFamily,
@@ -150,6 +155,7 @@ export function buildTheme(mode: ThemeMode) {
         fontSize: 'clamp(1.75rem, 3vw, 2.5rem)',
         lineHeight: 1.12,
         letterSpacing: '-0.035em',
+        overflowWrap: 'anywhere',
       },
       h3: {
         fontFamily,
@@ -157,6 +163,7 @@ export function buildTheme(mode: ThemeMode) {
         fontSize: 'clamp(1.25rem, 2vw, 1.5rem)',
         lineHeight: 1.25,
         letterSpacing: '-0.025em',
+        overflowWrap: 'anywhere',
       },
       h4: {
         fontFamily,
@@ -164,6 +171,7 @@ export function buildTheme(mode: ThemeMode) {
         fontSize: '1.0625rem',
         lineHeight: 1.35,
         letterSpacing: '-0.015em',
+        overflowWrap: 'anywhere',
       },
       body1: {
         fontSize: '1rem',
@@ -243,12 +251,14 @@ export function buildTheme(mode: ThemeMode) {
             borderRadius: 10,
             paddingLeft: theme.spacing(2.25),
             paddingRight: theme.spacing(2.25),
+            whiteSpace: 'normal',
+            lineHeight: 1.2,
             boxShadow: 'none',
             '&:hover': {
               boxShadow: 'none',
             },
             '&:focus-visible': {
-              outline: `3px solid ${alpha(theme.palette.primary.main, 0.36)}`,
+              outline: `3px solid ${theme.palette.primary.main}`,
               outlineOffset: 2,
             },
           }),
@@ -271,7 +281,7 @@ export function buildTheme(mode: ThemeMode) {
             },
           }),
           outlined: ({ theme }) => ({
-            borderColor: theme.palette.divider,
+            borderColor: theme.palette.controlBorder,
             color: theme.palette.text.primary,
             backgroundColor: theme.palette.background.paper,
             '&:hover': {
@@ -292,14 +302,14 @@ export function buildTheme(mode: ThemeMode) {
             width: 44,
             height: 44,
             borderRadius: 10,
-            border: `1px solid ${theme.palette.divider}`,
+            border: `1px solid ${theme.palette.controlBorder}`,
             color: theme.palette.text.primary,
             '&:hover': {
               backgroundColor: theme.palette.action.hover,
               borderColor: theme.palette.text.secondary,
             },
             '&:focus-visible': {
-              outline: `3px solid ${alpha(theme.palette.primary.main, 0.36)}`,
+              outline: `3px solid ${theme.palette.primary.main}`,
               outlineOffset: 2,
             },
           }),
@@ -312,7 +322,7 @@ export function buildTheme(mode: ThemeMode) {
             borderRadius: 999,
             paddingLeft: theme.spacing(2.25),
             paddingRight: theme.spacing(2.25),
-            border: `1px solid ${theme.palette.divider}`,
+            border: `1px solid ${theme.palette.controlBorder}`,
             color: theme.palette.text.secondary,
             fontWeight: 500,
             fontSize: '0.875rem',
@@ -332,7 +342,7 @@ export function buildTheme(mode: ThemeMode) {
               },
             },
             '&:focus-visible': {
-              outline: `3px solid ${alpha(theme.palette.primary.main, 0.36)}`,
+              outline: `3px solid ${theme.palette.primary.main}`,
               outlineOffset: 2,
             },
           }),
@@ -351,7 +361,8 @@ export function buildTheme(mode: ThemeMode) {
             paddingRight: 10,
           },
           sizeSmall: {
-            height: 28,
+            height: 'auto',
+            minHeight: 28,
             fontSize: '0.75rem',
           },
         },
@@ -378,7 +389,7 @@ export function buildTheme(mode: ThemeMode) {
               minHeight: 64,
             },
             '&.Mui-focusVisible': {
-              outline: `3px solid ${alpha(theme.palette.primary.main, 0.36)}`,
+              outline: `3px solid ${theme.palette.primary.main}`,
               outlineOffset: -3,
             },
             '& .MuiAccordionSummary-expandIconWrapper': {
@@ -404,7 +415,7 @@ export function buildTheme(mode: ThemeMode) {
             borderRadius: 10,
             backgroundColor: theme.palette.background.paper,
             '& .MuiOutlinedInput-notchedOutline': {
-              borderColor: theme.palette.divider,
+              borderColor: theme.palette.controlBorder,
             },
             '&:hover .MuiOutlinedInput-notchedOutline': {
               borderColor: theme.palette.text.secondary,
@@ -456,7 +467,7 @@ export function buildTheme(mode: ThemeMode) {
             color: theme.palette.primary.main,
             textUnderlineOffset: 3,
             '&:focus-visible': {
-              outline: `3px solid ${alpha(theme.palette.primary.main, 0.36)}`,
+              outline: `3px solid ${theme.palette.primary.main}`,
               outlineOffset: 2,
               borderRadius: 4,
             },

@@ -24,8 +24,10 @@
 | Text primary | `#10141F` | `#F4F6FB` |
 | Text secondary | `#4B5568` | `#B6BFD0` |
 | Divider | `#DCE2EC` | `#252E44` |
+| Control border | `#758093` | `#7B869C` |
 
 - Primary buttons use `primary.contrastText` for WCAG AA contrast in both modes.
+- Interactive control borders use `controlBorder` at 3:1 or better; dividers stay decorative and subtle.
 - Elevation is restrained. Most surfaces use a 1px divider border, no shadow. Featured cards use theme shadow level 2.
 - Radius: 12px surfaces, 10px buttons and inputs, pill chips and filter buttons.
 - Grouping comes from tonal panels and dividers, not decorative rules.
@@ -73,12 +75,14 @@
 ## Accessibility
 
 - Skip link focuses `main#main-content` without changing the hash route.
-- Focus-visible rings use a 3px translucent primary outline.
-- Route changes update `document.title` and scroll to top or to a deep-link hash.
+- Focus-visible rings use a 3px solid primary outline. Control borders use the `controlBorder` token at 3:1 contrast or better.
+- Route changes update `document.title` and move focus to `main` or the deep-link target. Deep-linked service accordions focus their opened summary.
 - Reduced motion turns off smooth scrolling and transitions through `prefers-reduced-motion`.
 - Mobile drawer traps focus through MUI `Drawer` and closes on navigation.
+- Contact form errors focus the first invalid field; submit and reset move focus to the status or form heading.
+- Theme toggles keep a stable name and expose `aria-pressed`. Links that open a new tab announce that behavior.
 - All interactive controls have accessible names from visible text or `aria-label`.
-- Light and dark palettes keep body text and control text at WCAG AA contrast.
+- Light and dark palettes keep body text, control text, and interactive boundaries at WCAG AA contrast.
 
 ## File Map
 

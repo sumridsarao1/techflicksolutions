@@ -1,8 +1,7 @@
-import { lazy, Suspense, useEffect, type MouseEvent } from 'react';
+import { lazy, Suspense, useEffect, useRef, type MouseEvent } from 'react';
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import Box from '@mui/material/Box';
 import CircularProgress from '@mui/material/CircularProgress';
-import { alpha } from '@mui/material/styles';
 import Header from './components/layout/Header';
 import Footer from './components/layout/Footer';
 import Home from './pages/index';
@@ -39,8 +38,15 @@ function RouteEffects() {
         const element = document.getElementById(id);
         if (element) {
           element.scrollIntoView({ behavior, block: 'start' });
+          if (!document.getElementById(`service-header-${id}`)) {
+            const heading = element.querySelector<HTMLElement>('h1, h2, h3, h4');
+            const target = heading ?? element;
+            if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+            target.focus({ preventScroll: true });
+          }
         } else {
           window.scrollTo(0, 0);
+          document.getElementById('main-content')?.focus({ preventScroll: true });
         }
       }, 0);
       return () => window.clearTimeout(timer);
@@ -70,6 +76,16 @@ function RouteFallback() {
 }
 
 export default function App() {
+  const { pathname, hash } = useLocation();
+  const previousPathname = useRef(pathname);
+
+  useEffect(() => {
+    if (previousPathname.current === pathname) return;
+    previousPathname.current = pathname;
+    if (hash) return;
+    document.getElementById('main-content')?.focus({ preventScroll: true });
+  }, [pathname, hash]);
+
   return (
     <Box
       sx={{
@@ -107,7 +123,7 @@ export default function App() {
           transition: theme.transitions.create('transform'),
           '&:focus': {
             transform: 'translateY(0)',
-            outline: `3px solid ${alpha(theme.palette.primary.main, 0.36)}`,
+            outline: `3px solid ${theme.palette.primary.main}`,
             outlineOffset: 2,
           },
         })}

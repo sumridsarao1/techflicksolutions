@@ -98,7 +98,8 @@ export default function Footer() {
                   href={link.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label={link.name}
+                  aria-label={`${link.name} (opens in a new tab)`}
+                  title={`${link.name} (opens in a new tab)`}
                 >
                   <link.icon size={17} aria-hidden="true" />
                 </IconButton>

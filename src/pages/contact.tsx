@@ -1,4 +1,4 @@
-import { useState, type ChangeEvent, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from 'react';
 import Alert from '@mui/material/Alert';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
@@ -70,6 +70,22 @@ export default function Contact() {
   const [formData, setFormData] = useState<FormState>(initialForm);
   const [errors, setErrors] = useState<FormErrors>({});
   const [submitted, setSubmitted] = useState(false);
+  const statusHeadingRef = useRef<HTMLHeadingElement>(null);
+  const formHeadingRef = useRef<HTMLHeadingElement>(null);
+  const shouldFocusStatus = useRef(false);
+  const shouldFocusForm = useRef(false);
+
+  useEffect(() => {
+    if (!submitted || !shouldFocusStatus.current) return;
+    shouldFocusStatus.current = false;
+    statusHeadingRef.current?.focus();
+  }, [submitted]);
+
+  useEffect(() => {
+    if (submitted || !shouldFocusForm.current) return;
+    shouldFocusForm.current = false;
+    formHeadingRef.current?.focus();
+  }, [submitted]);
 
   const contactEmail = site.contact.email;
   const hasEmail = isConfigured(contactEmail);
@@ -141,12 +157,14 @@ export default function Contact() {
       )}&body=${encodeURIComponent(body)}`;
     }
 
+    shouldFocusStatus.current = true;
     setSubmitted(true);
   };
 
   const resetForm = () => {
     setFormData(initialForm);
     setErrors({});
+    shouldFocusForm.current = true;
     setSubmitted(false);
   };
 
@@ -167,8 +185,12 @@ export default function Contact() {
               alignItems: 'start',
             }}
           >
-            <Box component="aside">
-              <Typography variant="h2" sx={{ fontSize: { xs: '1.5rem', md: '1.75rem' } }}>
+            <Box component="section" aria-labelledby="contact-next-heading">
+              <Typography
+                id="contact-next-heading"
+                variant="h2"
+                sx={{ fontSize: { xs: '1.5rem', md: '1.75rem' } }}
+              >
                 What happens next
               </Typography>
 
@@ -218,22 +240,45 @@ export default function Contact() {
                   </Typography>
                   <Stack spacing={0.5} sx={{ mt: 1, alignItems: 'flex-start' }}>
                     {hasEmail && (
-                      <Link href={`mailto:${contactEmail}`} sx={{ py: 0.5 }}>
+                      <Link
+                        href={`mailto:${contactEmail}`}
+                        sx={{
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          minHeight: 44,
+                          overflowWrap: 'anywhere',
+                        }}
+                      >
                         {contactEmail}
                       </Link>
                     )}
                     {isConfigured(phone) && (
-                      <Link href={`tel:${phone.replace(/[^+\d]/g, '')}`} sx={{ py: 0.5 }}>
+                      <Link
+                        href={`tel:${phone.replace(/[^+\d]/g, '')}`}
+                        sx={{ display: 'inline-flex', alignItems: 'center', minHeight: 44 }}
+                      >
                         {phone}
                       </Link>
                     )}
                     {isConfigured(instagram) && (
-                      <Link href={instagram} target="_blank" rel="noopener noreferrer" sx={{ py: 0.5 }}>
+                      <Link
+                        href={instagram}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="Instagram (opens in a new tab)"
+                        sx={{ display: 'inline-flex', alignItems: 'center', minHeight: 44 }}
+                      >
                         Instagram
                       </Link>
                     )}
                     {isConfigured(linkedin) && (
-                      <Link href={linkedin} target="_blank" rel="noopener noreferrer" sx={{ py: 0.5 }}>
+                      <Link
+                        href={linkedin}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="LinkedIn (opens in a new tab)"
+                        sx={{ display: 'inline-flex', alignItems: 'center', minHeight: 44 }}
+                      >
                         LinkedIn
                       </Link>
                     )}
@@ -252,7 +297,16 @@ export default function Contact() {
                 bgcolor: 'background.paper',
               }}
             >
-              <Typography variant="h2" sx={{ fontSize: { xs: '1.5rem', md: '1.75rem' } }}>
+              <Typography
+                ref={formHeadingRef}
+                component="h2"
+                variant="h2"
+                tabIndex={-1}
+                sx={{
+                  fontSize: { xs: '1.5rem', md: '1.75rem' },
+                  '&:focus': { outline: 'none' },
+                }}
+              >
                 Send a message
               </Typography>
               <Typography variant="body2" color="text.secondary" sx={{ mt: 1 }}>
@@ -280,7 +334,13 @@ export default function Contact() {
                     icon={<CheckCircle2 size={22} aria-hidden="true" />}
                     sx={{ mt: 3 }}
                   >
-                    <Typography component="h3" variant="h4" sx={{ fontWeight: 700 }}>
+                    <Typography
+                      ref={statusHeadingRef}
+                      component="h3"
+                      variant="h4"
+                      tabIndex={-1}
+                      sx={{ fontWeight: 700, '&:focus': { outline: 'none' } }}
+                    >
                       Your message is ready to send
                     </Typography>
                     <Typography variant="body2" color="text.secondary" sx={{ mt: 1 }}>
@@ -302,7 +362,13 @@ export default function Contact() {
                     aria-live="polite"
                     sx={{ mt: 3 }}
                   >
-                    <Typography component="h3" variant="h4" sx={{ fontWeight: 700 }}>
+                    <Typography
+                      ref={statusHeadingRef}
+                      component="h3"
+                      variant="h4"
+                      tabIndex={-1}
+                      sx={{ fontWeight: 700, '&:focus': { outline: 'none' } }}
+                    >
                       The message was not prepared
                     </Typography>
                     <Typography variant="body2" color="text.secondary" sx={{ mt: 1 }}>
@@ -430,11 +496,22 @@ export default function Contact() {
                               minHeight: 48,
                               px: 1.25,
                               border: 1,
-                              borderColor: selected ? theme.palette.primary.main : theme.palette.divider,
+                              borderColor: selected
+                                ? theme.palette.primary.main
+                                : theme.palette.controlBorder,
                               borderRadius: 2,
                               bgcolor: selected
                                 ? alpha(theme.palette.primary.main, theme.palette.mode === 'light' ? 0.07 : 0.14)
                                 : 'transparent',
+                              '&:hover': {
+                                borderColor: selected
+                                  ? theme.palette.primary.main
+                                  : theme.palette.text.secondary,
+                              },
+                              '&:focus-within': {
+                                outline: `3px solid ${theme.palette.primary.main}`,
+                                outlineOffset: 2,
+                              },
                               '& .MuiFormControlLabel-label': {
                                 fontSize: '0.875rem',
                                 color: 'text.primary',

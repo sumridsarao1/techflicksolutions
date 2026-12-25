@@ -259,7 +259,7 @@ export default function PortfolioPage() {
                   m: 0,
                   borderRadius: '999px !important',
                   border: '1px solid',
-                  borderColor: 'divider',
+                  borderColor: 'controlBorder',
                   '&.Mui-selected': { borderColor: 'primary.main' },
                   '&:hover': { borderColor: 'text.secondary' },
                 },

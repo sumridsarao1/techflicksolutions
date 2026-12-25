@@ -162,9 +162,12 @@ export default function About() {
                   <Stack
                     direction="row"
                     spacing={1.5}
-                    sx={{ width: '100%', pr: 1, alignItems: 'center' }}
+                    sx={{ width: '100%', pr: 1, alignItems: 'center', flexWrap: 'wrap' }}
                   >
-                    <Typography component="span" sx={{ flex: 1, fontWeight: 600, fontSize: '1rem' }}>
+                    <Typography
+                      component="span"
+                      sx={{ flex: '1 1 160px', minWidth: 0, fontWeight: 600, fontSize: '1rem' }}
+                    >
                       {category.category}
                     </Typography>
                     <Chip
