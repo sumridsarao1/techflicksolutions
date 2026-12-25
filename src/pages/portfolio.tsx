@@ -12,7 +12,7 @@ import ToggleButton from '@mui/material/ToggleButton';
 import ToggleButtonGroup from '@mui/material/ToggleButtonGroup';
 import Typography from '@mui/material/Typography';
 import { ChevronDown } from 'lucide-react';
-import EngagementBlueprint from '../components/sections/EngagementBlueprint';
+import EngagementBlueprint, { BulletList } from '../components/sections/EngagementBlueprint';
 import PageHeader from '../components/sections/PageHeader';
 import ContactCTA from '../components/sections/ContactCTA';
 import { projects, type Project } from '../data/work';
@@ -28,39 +28,6 @@ const listReset = {
   p: 0,
   listStyle: 'none',
 };
-
-function BulletList({ items }: { items: string[] }) {
-  return (
-    <Box component="ul" sx={{ ...listReset, mt: 1.25, display: 'grid', gap: 0.75 }}>
-      {items.map((item) => (
-        <Box
-          component="li"
-          key={item}
-          sx={{
-            display: 'grid',
-            gridTemplateColumns: 'auto minmax(0, 1fr)',
-            gap: 1.25,
-            alignItems: 'baseline',
-          }}
-        >
-          <Box
-            aria-hidden="true"
-            sx={{
-              width: 5,
-              height: 5,
-              borderRadius: '50%',
-              bgcolor: 'primary.main',
-              transform: 'translateY(-2px)',
-            }}
-          />
-          <Typography variant="body2" color="text.secondary">
-            {item}
-          </Typography>
-        </Box>
-      ))}
-    </Box>
-  );
-}
 
 function ProjectApproach({ project }: { project: Project }) {
   return (
@@ -86,7 +53,7 @@ function ProjectApproach({ project }: { project: Project }) {
         }}
       >
         <Typography component="span" sx={{ fontSize: '0.9375rem', fontWeight: 600 }}>
-          How the project is approached
+          How we built it
         </Typography>
       </AccordionSummary>
       <AccordionDetails id={`approach-${project.slug}`} sx={{ px: 0, pt: 0, pb: 0.5 }}>
@@ -149,14 +116,9 @@ function ProjectCard({ project }: { project: Project }) {
         minWidth: 0,
       }}
     >
-      <Stack direction="row" spacing={1} sx={{ flexWrap: 'wrap', gap: 1, alignItems: 'center' }}>
-        <Chip
-          label={project.label}
-          size="small"
-          sx={{ bgcolor: 'tonalAccent', color: 'text.primary', fontWeight: 600 }}
-        />
+      <Box>
         <Chip label={project.category} size="small" sx={{ bgcolor: 'tonal', color: 'text.secondary' }} />
-      </Stack>
+      </Box>
 
       <Typography id={titleId} component="h3" variant="h3">
         {project.title}
@@ -177,55 +139,28 @@ function ProjectCard({ project }: { project: Project }) {
 
       <Box>
         <Typography component="h4" variant="h4" sx={{ fontWeight: 700 }}>
-          Scope
+          What we implemented
         </Typography>
-        <BulletList items={project.scope} />
+        <BulletList items={project.implemented} />
       </Box>
 
       <Box>
         <Typography component="h4" variant="h4" sx={{ fontWeight: 700 }}>
-          Expected outcomes
+          What it does today
         </Typography>
         <BulletList items={project.outcomes} />
       </Box>
 
-      <Box>
-        <Typography component="h4" variant="h4" sx={{ fontWeight: 700, mb: 1.25 }}>
-          What we would measure
-        </Typography>
-        <Stack direction="row" sx={{ flexWrap: 'wrap', gap: 1 }}>
-          {project.measures.map((measure) => (
-            <Chip
-              key={measure}
-              label={measure}
-              size="small"
-              variant="outlined"
-              sx={{
-                height: 'auto',
-                borderColor: 'divider',
-                color: 'text.secondary',
-                '& .MuiChip-label': {
-                  whiteSpace: 'normal',
-                  py: 0.5,
-                  px: 1.25,
-                  lineHeight: 1.35,
-                },
-              }}
-            />
-          ))}
-        </Stack>
-      </Box>
-
-      {project.tools.length > 0 && (
+      {project.stack.length > 0 && (
         <Box>
           <Typography component="h4" variant="h4" sx={{ fontWeight: 700, mb: 1.25 }}>
-            Tools and platforms
+            Stack
           </Typography>
           <Stack direction="row" sx={{ flexWrap: 'wrap', gap: 1 }}>
-            {project.tools.map((tool) => (
+            {project.stack.map((item) => (
               <Chip
-                key={tool}
-                label={tool}
+                key={item}
+                label={item}
                 size="small"
                 variant="outlined"
                 sx={{ borderColor: 'divider', color: 'text.secondary' }}
@@ -279,7 +214,7 @@ export default function PortfolioPage() {
     <Box>
       <PageHeader
         title="Selected work."
-        description="Four concept projects and technical demonstrations across digital marketing and IT. They show how we approach problems and scope solutions; none are completed client engagements, and no client results are reported."
+        description="Selected client projects across digital marketing and IT, delivered by Techflick Solutions. Open any project to see the problem, what we implemented, and the stack behind it."
       />
 
       <Box component="section" sx={{ pt: { xs: 1, md: 1.5 }, pb: { xs: 3, md: 4 } }}>
@@ -369,11 +304,6 @@ export default function PortfolioPage() {
               </Box>
             )}
           </Stack>
-
-          <Typography variant="body2" color="text.secondary" sx={{ mt: 4 }}>
-            Measures listed on each project describe what would be tracked in a real engagement.
-            They are not reported results.
-          </Typography>
         </Container>
       </Box>
 

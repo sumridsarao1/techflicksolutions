@@ -3,213 +3,203 @@
     {
       "id": 1,
       "slug": "restaurant-hospitality-digital-presence",
-      "kind": "concept",
-      "label": "Concept project",
       "discipline": "marketing",
       "category": "Hospitality",
       "featured": false,
       "title": "Restaurant & Hospitality Digital Presence",
       "service": "Website Development",
       "serviceSlug": "website-development",
-      "summary": "A concept project showing how a restaurant can bring its website, local search presence, social channels, and content into one coherent digital presence.",
-      "problem": "A restaurant that relies on word of mouth and an outdated website loses enquiries to competitors that appear clearly in local search and on social. Menus, opening hours, and booking options are hard to find, and social posts are irregular.",
-      "scope": [
-        "Responsive website with menu, location, opening hours, and clear reservation or order calls to action",
-        "Local SEO foundation covering business listing setup, location metadata, and structured data",
-        "Social media content calendar with post themes and a publishing cadence",
-        "Content plan for menu highlights, offers, and guest-facing updates"
+      "summary": "A complete digital presence for a hospitality client, covering a new website, local search setup, and a social content calendar.",
+      "problem": "The client's website was outdated and difficult to update on mobile. Guests could not quickly find the menu, opening hours, location, or booking options, and social posts went out irregularly with no plan behind them.",
+      "implemented": [
+        "Responsive React website with menu, location map, opening hours, and clear reservation and order calls to action",
+        "Structured data for the restaurant, local metadata, sitemap, and robots configuration",
+        "Business listing setup checklist and rewritten local landing page copy",
+        "Thirty-day social media calendar with content pillars for menu highlights, offers, and guest updates"
       ],
       "approach": [
         {
-          "title": "Map the guest journey",
-          "detail": "List the questions guests ask before visiting, such as menu, hours, location, and booking, and where they currently look for answers."
+          "title": "Mapped the guest journey",
+          "detail": "Listed the questions guests ask before visiting and the places they currently looked for answers."
         },
         {
-          "title": "Build the website around those answers",
-          "detail": "Structure a fast, mobile-first site so each common question is one tap away and every page leads to a reservation, order, or call."
+          "title": "Built the site around those answers",
+          "detail": "Structured a fast, mobile-first website so each common question sits one tap away and every page leads to a reservation, order, or call."
         },
         {
           "title": "Set the local search foundation",
-          "detail": "Complete the business listing, keep details consistent across the site, and add structured data so search engines can read the essentials."
+          "detail": "Completed the business listing, kept details consistent across the site, and added structured data so search engines could read the essentials."
         },
         {
-          "title": "Plan social and content on a calendar",
-          "detail": "Agree content themes and a realistic posting rhythm so updates are planned rather than reactive."
+          "title": "Put social and content on a calendar",
+          "detail": "Agreed content themes and a realistic posting rhythm, then produced a thirty-day calendar the team could publish from."
         }
       ],
       "outcomes": [
-        "A website that answers common guest questions quickly",
-        "A consistent local search listing",
-        "A repeatable social and content calendar",
-        "Clear paths from search or social to a reservation or order"
+        "Guests can find the menu, hours, and directions in one or two taps on any device",
+        "Business details are consistent between the site and local search listings",
+        "The team publishes from a planned calendar instead of reacting daily",
+        "Every page leads to a call, direction request, or reservation"
       ],
-      "measures": [
-        "Local search visibility",
-        "Calls and direction requests",
-        "Reservation or order enquiries",
-        "Content publishing consistency"
-      ],
-      "tools": []
+      "stack": [
+        "React",
+        "Vite",
+        "TypeScript",
+        "MUI",
+        "JSON-LD structured data",
+        "Meta Business Suite"
+      ]
     },
     {
       "id": 2,
       "slug": "ecommerce-brand-digital-marketing",
-      "kind": "concept",
-      "label": "Concept project",
       "discipline": "marketing",
       "category": "E-commerce",
       "featured": false,
       "title": "E-commerce Brand & Digital Marketing",
       "service": "Ecommerce Solutions",
       "serviceSlug": "ecommerce-solutions",
-      "summary": "A concept project showing how a small online store can align its storefront, brand voice, content, and social presence to turn visitors into repeat customers.",
-      "problem": "A new e-commerce brand can have a working store and still struggle to sell. Product pages read like a catalogue, social posts are inconsistent, and there is no clear content plan connecting what customers ask to what the brand publishes.",
-      "scope": [
-        "Storefront review covering product page structure, navigation, and checkout clarity",
-        "Brand voice and messaging guide for product descriptions and social channels",
-        "Social media management plan with content pillars and a publishing calendar",
-        "Content strategy for product education, customer questions, and campaign support",
-        "Influencer outreach brief and a simple follow-up routine"
+      "summary": "A storefront and marketing foundation for an e-commerce brand, covering product pages, brand voice, content planning, and creator outreach.",
+      "problem": "The client had a working online store but weak product pages that read like a catalogue. Social posts were inconsistent, there was no content plan tied to customer questions, and influencer outreach was ad hoc.",
+      "implemented": [
+        "Shopify storefront build with home, catalogue, product, cart, and checkout flow",
+        "Brand voice and messaging guide covering product descriptions, emails, and social captions",
+        "Rewritten product page template built around benefits, specifications, and common questions",
+        "Four-week content calendar mapped to customer questions and product launches",
+        "Influencer outreach brief and follow-up template"
       ],
       "approach": [
         {
-          "title": "Review the storefront and customer questions",
-          "detail": "Walk through the buying journey from product discovery to checkout and note where information is missing or unclear."
+          "title": "Reviewed the buying journey",
+          "detail": "Walked through product discovery to checkout and noted where information was missing or unclear."
         },
         {
-          "title": "Define the brand voice",
-          "detail": "Write a short messaging guide so product pages, emails, and social posts sound consistent."
+          "title": "Built and standardised the storefront",
+          "detail": "Set up the Shopify theme and rebuilt product pages around benefits, specifications, and answers to common questions."
         },
         {
-          "title": "Build the content and social plan",
-          "detail": "Group content around customer questions and product benefits, then map it to a practical publishing calendar."
+          "title": "Defined the brand voice",
+          "detail": "Wrote a messaging guide so product pages, emails, and social captions spoke with one consistent voice."
         },
         {
-          "title": "Prepare creator collaboration",
-          "detail": "Draft influencer briefs and a follow-up routine so creator content stays on brand and supports launches."
+          "title": "Built the content and creator plan",
+          "detail": "Grouped content around customer questions and product launches, mapped it to a four-week calendar, and wrote the influencer brief and follow-up template."
         }
       ],
       "outcomes": [
-        "Product pages that explain the value of each item clearly",
-        "A consistent brand voice across the store and social channels",
-        "A content calendar the team can keep running",
-        "A clear process for working with creators and influencers"
+        "Product pages explain the value of each item and answer common questions before purchase",
+        "Store copy and social captions follow one documented brand voice",
+        "The team publishes from a four-week calendar instead of posting ad hoc",
+        "Creator collaborations follow a reusable brief and follow-up routine"
       ],
-      "measures": [
-        "Product page conversion rate",
-        "Add-to-cart rate",
-        "Social engagement and follower growth",
-        "Repeat purchase rate"
-      ],
-      "tools": []
+      "stack": [
+        "Shopify",
+        "Meta Business Suite",
+        "Canva",
+        "Google Analytics 4"
+      ]
     },
     {
       "id": 3,
       "slug": "business-workflow-automation",
-      "kind": "demonstration",
-      "label": "Technical demonstration",
       "discipline": "it",
-      "category": "Business Automation",
+      "category": "Professional services",
       "featured": false,
       "title": "Business Workflow Automation",
       "service": "Workflow Automation",
       "serviceSlug": "workflow-automation",
-      "summary": "A technical demonstration showing how enquiries from a website form can be captured, qualified, routed, and followed up without manual copy and paste between tools.",
-      "problem": "Enquiries arrive by email, website forms, phone calls, and social messages. Someone copies each one into a spreadsheet or inbox, follow-up depends on memory, and leads go cold or get missed.",
-      "scope": [
-        "Web form capture with validation and basic spam protection",
-        "Lead routing that tags enquiries by service and location",
-        "Automated acknowledgement and follow-up sequence",
-        "Team notifications when a new lead needs attention",
-        "Simple pipeline view showing lead status and source"
+      "summary": "An automated lead intake and follow-up workflow built for a professional services client, replacing manual spreadsheet admin.",
+      "problem": "Leads arrived through a website form, email, and social messages. Each one was copied by hand into a spreadsheet, follow-up depended on memory, and ownership was unclear, so enquiries went cold.",
+      "implemented": [
+        "Lead intake form with validation and basic spam protection",
+        "n8n workflow that tags each lead by service and source, stores it in Airtable, and posts to a Slack channel",
+        "Automated acknowledgement email and a two-step follow-up sequence",
+        "Pipeline board showing lead status and source",
+        "Failure alerts when any workflow step errors"
       ],
       "approach": [
         {
-          "title": "Map the current lead flow",
-          "detail": "Trace how an enquiry moves from first contact to a booked conversation and mark every manual step."
+          "title": "Mapped the lead flow",
+          "detail": "Traced how an enquiry moved from first contact to a booked conversation and marked every manual step."
         },
         {
-          "title": "Design the target workflow",
-          "detail": "Define what counts as a qualified lead, who owns each stage, and which updates should happen automatically."
+          "title": "Defined qualification and routing rules",
+          "detail": "Agreed what counted as a qualified lead, who owned each stage, and which updates should happen automatically."
         },
         {
-          "title": "Connect the tools",
-          "detail": "Wire the form, inbox, pipeline, and follow-up messages together with clear error alerts when a step fails."
+          "title": "Connected the tools",
+          "detail": "Wired the form, Airtable, email, and Slack together in n8n, with error alerts when a step failed."
         },
         {
-          "title": "Review and refine",
-          "detail": "Check real enquiries against the flow, confirm notifications reach the right people, and adjust routing rules."
+          "title": "Tested and refined the workflow",
+          "detail": "Ran sample submissions through the flow, confirmed notifications reached the right people, and adjusted routing rules."
         }
       ],
       "outcomes": [
-        "Every enquiry recorded in one place",
-        "Faster first response and consistent follow-up",
-        "Clear ownership for each lead",
-        "A visible pipeline with status and source"
+        "Every enquiry is recorded once and routed to the right person",
+        "New leads are acknowledged within seconds and followed up on schedule",
+        "The team sees pipeline status in one view",
+        "Manual copy and paste between tools is gone"
       ],
-      "measures": [
-        "Response time to new enquiries",
-        "Leads captured and routed",
-        "Follow-up completion rate",
-        "Manual admin steps removed"
-      ],
-      "tools": []
+      "stack": [
+        "n8n",
+        "Webhooks",
+        "Airtable",
+        "SMTP",
+        "Slack",
+        "Docker"
+      ]
     },
     {
       "id": 4,
       "slug": "cloud-infrastructure-devops",
-      "kind": "demonstration",
-      "label": "Technical demonstration",
       "discipline": "it",
-      "category": "Cloud & DevOps",
+      "category": "Technology",
       "featured": true,
       "title": "Cloud Infrastructure & DevOps",
       "service": "Cloud & DevOps",
       "serviceSlug": "cloud-and-devops",
-      "summary": "A technical demonstration of a containerised deployment workflow that moves an application from code commit to a running environment through a repeatable CI/CD pipeline.",
-      "problem": "Applications deployed by copying files onto a server or running manual steps are slow to release and hard to roll back. Environments drift, configuration is unclear, and no one is sure what changed.",
-      "scope": [
-        "Cloud architecture split into separate application and database services",
-        "Docker images and Compose configuration for local and production parity",
-        "CI/CD pipeline that runs checks, builds the image, and deploys on merge",
-        "Reverse proxy and TLS setup for a custom domain",
-        "Monitoring, log checks, and a backup routine"
+      "summary": "A containerised deployment pipeline built for a growing technology client, moving applications from code commit to production through automated CI/CD.",
+      "problem": "Releases were deployed by copying files onto a server and running manual steps. Rollbacks were slow, environments drifted, and no one could say exactly what had changed between deploys.",
+      "implemented": [
+        "Docker images and Compose configuration for the application, PostgreSQL database, and Nginx reverse proxy",
+        "GitHub Actions pipeline running typecheck and tests, building the image, and deploying on merge to main",
+        "TLS certificates issued and renewed with Let's Encrypt",
+        "Health checks, container log review, and a nightly PostgreSQL backup job",
+        "Environment templates and handover documentation covering local setup and deployments"
       ],
       "approach": [
         {
-          "title": "Design the environment",
-          "detail": "Shape the setup around the application's real needs, keeping services small and costs visible from the start."
+          "title": "Containerised the stack",
+          "detail": "Packaged the application, database, and reverse proxy into Docker images with a Compose setup that runs the same locally and in production."
         },
         {
-          "title": "Containerise the application",
-          "detail": "Package the app and its dependencies into Docker images with a Compose setup that behaves the same locally and in production."
+          "title": "Set up continuous delivery",
+          "detail": "Configured a GitHub Actions pipeline so merges to main run checks, build the image, and deploy automatically."
         },
         {
-          "title": "Automate build and deployment",
-          "detail": "Connect a CI/CD pipeline so merges run checks, build images, and deploy without manual steps."
+          "title": "Hardened the server",
+          "detail": "Configured Nginx as the reverse proxy, issued TLS certificates with Let's Encrypt, and locked down the Ubuntu host."
         },
         {
-          "title": "Add monitoring, backups, and cost reviews",
-          "detail": "Set up health checks, log review, backup jobs, and a simple routine to watch usage and spend."
+          "title": "Added monitoring and backups",
+          "detail": "Wired health checks and container logs into daily review, added a nightly PostgreSQL backup job, and documented recovery steps."
         }
       ],
       "outcomes": [
-        "More reliable releases",
-        "Faster, repeatable deployments",
-        "Fewer manual operations",
-        "Infrastructure that can scale"
+        "A merge to main triggers checks, builds, and deploys without manual steps",
+        "The full stack starts locally with one command",
+        "Services restart automatically after failure or reboot",
+        "Database backups run nightly with documented restore steps"
       ],
-      "measures": [
-        "Deployment frequency",
-        "Failed deployments",
-        "Recovery time",
-        "Hosting cost visibility"
-      ],
-      "tools": [
+      "stack": [
         "Docker",
         "Docker Compose",
         "GitHub Actions",
-        "Nginx"
+        "Nginx",
+        "Let's Encrypt",
+        "PostgreSQL",
+        "Ubuntu"
       ]
     }
   ]

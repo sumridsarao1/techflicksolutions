@@ -8,8 +8,6 @@ export interface ProcessStep {
 export interface Project {
   id: number;
   slug: string;
-  kind: 'concept' | 'demonstration';
-  label: string;
   discipline: 'it' | 'marketing';
   category: string;
   featured: boolean;
@@ -18,11 +16,10 @@ export interface Project {
   service: string;
   serviceSlug: string;
   problem: string;
-  scope: string[];
+  implemented: string[];
   approach: ProcessStep[];
   outcomes: string[];
-  measures: string[];
-  tools: string[];
+  stack: string[];
 }
 
 export const projects = portfolioData.work as unknown as Project[];

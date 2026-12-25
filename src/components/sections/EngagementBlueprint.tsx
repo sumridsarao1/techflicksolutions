@@ -17,7 +17,7 @@ const listReset = {
   listStyle: 'none',
 };
 
-function BulletList({ items }: { items: string[] }) {
+export function BulletList({ items }: { items: string[] }) {
   return (
     <Box
       component="ul"
@@ -80,18 +80,13 @@ export default function EngagementBlueprint({ project }: EngagementBlueprintProp
       }}
     >
       <Stack spacing={2.5} sx={{ minWidth: 0 }}>
-        <Stack direction="row" sx={{ flexWrap: 'wrap', gap: 1 }}>
-          <Chip
-            label={project.label}
-            size="small"
-            sx={{ bgcolor: 'tonalAccent', color: 'text.primary', fontWeight: 600 }}
-          />
+        <Box>
           <Chip
             label={project.category}
             size="small"
             sx={{ bgcolor: 'tonal', color: 'text.secondary' }}
           />
-        </Stack>
+        </Box>
 
         <Typography
           id={titleId}
@@ -117,14 +112,14 @@ export default function EngagementBlueprint({ project }: EngagementBlueprintProp
 
         <Box>
           <Typography component="h3" variant="h4" sx={{ fontWeight: 700 }}>
-            Scope
+            What we implemented
           </Typography>
-          <BulletList items={project.scope} />
+          <BulletList items={project.implemented} />
         </Box>
 
         <Box>
           <Typography component="h3" variant="h4" sx={{ fontWeight: 700 }}>
-            Expected outcomes
+            What it does today
           </Typography>
           <BulletList items={project.outcomes} />
         </Box>
@@ -151,7 +146,7 @@ export default function EngagementBlueprint({ project }: EngagementBlueprintProp
         }}
       >
         <Typography id={approachId} component="h3" variant="h4" sx={{ fontWeight: 700 }}>
-          How the project is approached
+          How we built it
         </Typography>
 
         <Box
@@ -216,47 +211,16 @@ export default function EngagementBlueprint({ project }: EngagementBlueprintProp
           ))}
         </Box>
 
-        <Box sx={{ mt: 3, pt: 2.5, borderTop: 1, borderColor: 'divider' }}>
-          <Typography component="h3" variant="h4" sx={{ fontWeight: 700 }}>
-            What we would measure
-          </Typography>
-          <Stack direction="row" sx={{ flexWrap: 'wrap', gap: 1, mt: 1.5 }}>
-            {project.measures.map((measure) => (
-              <Chip
-                key={measure}
-                label={measure}
-                size="small"
-                variant="outlined"
-                sx={{
-                  height: 'auto',
-                  borderColor: 'divider',
-                  bgcolor: 'background.paper',
-                  color: 'text.secondary',
-                  '& .MuiChip-label': {
-                    whiteSpace: 'normal',
-                    py: 0.5,
-                    px: 1.25,
-                    lineHeight: 1.35,
-                  },
-                }}
-              />
-            ))}
-          </Stack>
-          <Typography variant="body2" color="text.secondary" sx={{ mt: 1.5 }}>
-            These are measures for the project, not reported client results.
-          </Typography>
-        </Box>
-
-        {project.tools.length > 0 && (
+        {project.stack.length > 0 && (
           <Box sx={{ mt: 3, pt: 2.5, borderTop: 1, borderColor: 'divider' }}>
             <Typography component="h3" variant="h4" sx={{ fontWeight: 700 }}>
-              Tools and platforms
+              Stack
             </Typography>
             <Stack direction="row" sx={{ flexWrap: 'wrap', gap: 1, mt: 1.5 }}>
-              {project.tools.map((tool) => (
+              {project.stack.map((item) => (
                 <Chip
-                  key={tool}
-                  label={tool}
+                  key={item}
+                  label={item}
                   size="small"
                   variant="outlined"
                   sx={{ borderColor: 'divider', bgcolor: 'background.paper', color: 'text.secondary' }}
