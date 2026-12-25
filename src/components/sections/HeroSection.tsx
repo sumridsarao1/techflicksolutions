@@ -35,7 +35,7 @@ function ExampleEngagementCard() {
       <Box sx={{ p: { xs: 2.5, sm: 3.5 }, pb: 2.5 }}>
         <Stack direction="row" sx={{ flexWrap: 'wrap', gap: 1, alignItems: 'center' }}>
           <Chip
-            label="Example engagement"
+            label="Concept example"
             size="small"
             sx={{ bgcolor: 'tonalAccent', color: 'text.primary', fontWeight: 600 }}
           />
@@ -54,7 +54,7 @@ function ExampleEngagementCard() {
             letterSpacing: '-0.03em',
           }}
         >
-          How a workflow automation engagement starts
+          How a workflow automation project starts
         </Typography>
       </Box>
 

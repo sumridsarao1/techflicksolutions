@@ -5,10 +5,10 @@ import Chip from '@mui/material/Chip';
 import Paper from '@mui/material/Paper';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
-import type { Engagement } from '../../data/work';
+import type { Project } from '../../data/work';
 
 interface EngagementBlueprintProps {
-  engagement: Engagement;
+  project: Project;
 }
 
 const listReset = {
@@ -17,9 +17,50 @@ const listReset = {
   listStyle: 'none',
 };
 
-export default function EngagementBlueprint({ engagement }: EngagementBlueprintProps) {
-  const titleId = `${engagement.slug}-title`;
-  const approachId = `${engagement.slug}-approach`;
+function BulletList({ items }: { items: string[] }) {
+  return (
+    <Box
+      component="ul"
+      sx={{
+        ...listReset,
+        mt: 1.25,
+        display: 'grid',
+        gap: 1,
+      }}
+    >
+      {items.map((item) => (
+        <Box
+          component="li"
+          key={item}
+          sx={{
+            display: 'grid',
+            gridTemplateColumns: 'auto minmax(0, 1fr)',
+            gap: 1.25,
+            alignItems: 'baseline',
+          }}
+        >
+          <Box
+            aria-hidden="true"
+            sx={{
+              width: 6,
+              height: 6,
+              borderRadius: '50%',
+              bgcolor: 'primary.main',
+              transform: 'translateY(-2px)',
+            }}
+          />
+          <Typography variant="body2" color="text.secondary">
+            {item}
+          </Typography>
+        </Box>
+      ))}
+    </Box>
+  );
+}
+
+export default function EngagementBlueprint({ project }: EngagementBlueprintProps) {
+  const titleId = `${project.slug}-title`;
+  const approachId = `${project.slug}-approach`;
 
   return (
     <Paper
@@ -41,12 +82,12 @@ export default function EngagementBlueprint({ engagement }: EngagementBlueprintP
       <Stack spacing={2.5} sx={{ minWidth: 0 }}>
         <Stack direction="row" sx={{ flexWrap: 'wrap', gap: 1 }}>
           <Chip
-            label="Representative engagement"
+            label={project.label}
             size="small"
             sx={{ bgcolor: 'tonalAccent', color: 'text.primary', fontWeight: 600 }}
           />
           <Chip
-            label={engagement.service}
+            label={project.category}
             size="small"
             sx={{ bgcolor: 'tonal', color: 'text.secondary' }}
           />
@@ -58,11 +99,11 @@ export default function EngagementBlueprint({ engagement }: EngagementBlueprintP
           variant="h2"
           sx={{ fontSize: { xs: '1.625rem', md: '2.25rem' }, maxWidth: 620 }}
         >
-          {engagement.title}
+          {project.title}
         </Typography>
 
         <Typography color="text.secondary" sx={{ maxWidth: 620 }}>
-          {engagement.summary}
+          {project.summary}
         </Typography>
 
         <Box>
@@ -70,60 +111,32 @@ export default function EngagementBlueprint({ engagement }: EngagementBlueprintP
             The problem
           </Typography>
           <Typography variant="body2" color="text.secondary" sx={{ mt: 0.75, maxWidth: 620 }}>
-            {engagement.problem}
+            {project.problem}
           </Typography>
         </Box>
 
         <Box>
           <Typography component="h3" variant="h4" sx={{ fontWeight: 700 }}>
-            What changes
+            Scope
           </Typography>
-          <Box
-            component="ul"
-            sx={{
-              ...listReset,
-              mt: 1.25,
-              display: 'grid',
-              gap: 1,
-            }}
-          >
-            {engagement.outcomes.map((outcome) => (
-              <Box
-                component="li"
-                key={outcome}
-                sx={{
-                  display: 'grid',
-                  gridTemplateColumns: 'auto minmax(0, 1fr)',
-                  gap: 1.25,
-                  alignItems: 'baseline',
-                }}
-              >
-                <Box
-                  aria-hidden="true"
-                  sx={{
-                    width: 6,
-                    height: 6,
-                    borderRadius: '50%',
-                    bgcolor: 'primary.main',
-                    transform: 'translateY(-2px)',
-                  }}
-                />
-                <Typography variant="body2" color="text.secondary">
-                  {outcome}
-                </Typography>
-              </Box>
-            ))}
-          </Box>
+          <BulletList items={project.scope} />
+        </Box>
+
+        <Box>
+          <Typography component="h3" variant="h4" sx={{ fontWeight: 700 }}>
+            Expected outcomes
+          </Typography>
+          <BulletList items={project.outcomes} />
         </Box>
 
         <Box>
           <Button
             variant="outlined"
             component={RouterLink}
-            to={`/services#${engagement.serviceSlug}`}
+            to={`/services#${project.serviceSlug}`}
             sx={{ alignSelf: 'flex-start' }}
           >
-            Explore {engagement.service}
+            Explore {project.service}
           </Button>
         </Box>
       </Stack>
@@ -138,7 +151,7 @@ export default function EngagementBlueprint({ engagement }: EngagementBlueprintP
         }}
       >
         <Typography id={approachId} component="h3" variant="h4" sx={{ fontWeight: 700 }}>
-          How the engagement runs
+          How the project is approached
         </Typography>
 
         <Box
@@ -149,7 +162,7 @@ export default function EngagementBlueprint({ engagement }: EngagementBlueprintP
             mt: 2.25,
           }}
         >
-          {engagement.approach.map((step, index) => (
+          {project.approach.map((step, index) => (
             <Box
               component="li"
               key={step.title}
@@ -158,7 +171,7 @@ export default function EngagementBlueprint({ engagement }: EngagementBlueprintP
                 display: 'grid',
                 gridTemplateColumns: 'auto minmax(0, 1fr)',
                 gap: 1.75,
-                pb: index === engagement.approach.length - 1 ? 0 : 2.5,
+                pb: index === project.approach.length - 1 ? 0 : 2.5,
                 '&:not(:last-of-type)::before': {
                   content: '""',
                   position: 'absolute',
@@ -208,7 +221,7 @@ export default function EngagementBlueprint({ engagement }: EngagementBlueprintP
             What we would measure
           </Typography>
           <Stack direction="row" sx={{ flexWrap: 'wrap', gap: 1, mt: 1.5 }}>
-            {engagement.measures.map((measure) => (
+            {project.measures.map((measure) => (
               <Chip
                 key={measure}
                 label={measure}
@@ -230,17 +243,17 @@ export default function EngagementBlueprint({ engagement }: EngagementBlueprintP
             ))}
           </Stack>
           <Typography variant="body2" color="text.secondary" sx={{ mt: 1.5 }}>
-            These are measures for the engagement, not reported client results.
+            These are measures for the project, not reported client results.
           </Typography>
         </Box>
 
-        {engagement.tools.length > 0 && (
+        {project.tools.length > 0 && (
           <Box sx={{ mt: 3, pt: 2.5, borderTop: 1, borderColor: 'divider' }}>
             <Typography component="h3" variant="h4" sx={{ fontWeight: 700 }}>
               Tools and platforms
             </Typography>
             <Stack direction="row" sx={{ flexWrap: 'wrap', gap: 1, mt: 1.5 }}>
-              {engagement.tools.map((tool) => (
+              {project.tools.map((tool) => (
                 <Chip
                   key={tool}
                   label={tool}
@@ -252,10 +265,6 @@ export default function EngagementBlueprint({ engagement }: EngagementBlueprintP
             </Stack>
           </Box>
         )}
-
-        <Typography variant="body2" color="text.secondary" sx={{ mt: 2.5 }}>
-          Scope and tools depend on your current setup.
-        </Typography>
       </Paper>
     </Paper>
   );

@@ -54,21 +54,21 @@
 
 ## Page Composition
 
-- **Home:** five blocks only. Hero with one Workflow Automation example card, six-row service overview covering all service families, Cloud & DevOps representative engagement with a visible process, one marketing testimonial at a time, compact closing action. No stats band and no separate services directory.
+- **Home:** four blocks. Hero with one Workflow Automation concept example card, six-row service overview covering all service families, featured Cloud Infrastructure & DevOps technical demonstration with a visible process, compact closing action. No stats band, no testimonials, and no separate services directory.
 - **Services:** shared `PageHeader` and all 15 services in two accordion groups, IT services and Digital marketing. Each opens the problem, how we work, and value delivered. Deep links such as `#/services#cloud-and-devops` open and scroll to the service; group anchors such as `#/services#it-services` scroll to the group.
 - **About:** compact intro, two working principles, capabilities accordions with IT categories first, experience metrics and marketing certifications in one paper.
-- **Work:** shared `PageHeader`, discipline pill filters (All, IT services, Digital marketing), the Cloud & DevOps representative engagement blueprint, then four compact marketing case-study cards with approach accordions. Filters sync with `?discipline=it` and `?discipline=marketing`.
-- **Contact:** what happens next, MUI form with inline validation, indicative budget select, service interest checkboxes derived from `services.json`, a clear placeholder notice when email is not configured, and an honest status message after submit.
+- **Work:** shared `PageHeader`, discipline pill filters (All, IT services, Digital marketing), the featured technical demonstration blueprint, then three compact concept and demonstration cards with scope, expected outcomes, measures, approach accordions, and optional tools. Filters sync with `?discipline=it` and `?discipline=marketing`.
+- **Contact:** what happens next, MUI form with inline validation, indicative budget select, service interest checkboxes derived from `services.json`, a clear notice when email is not configured, and an honest status message after submit.
 
 ## Content Rules
 
 - Plain sentence case with periods, commas, and colons. No em dashes, middle dots, arrow glyphs, or decorative numbered labels.
 - Show each project metric once. Titles and summaries do not repeat numbers that already appear in metric blocks.
 - Keep claims tied to data already in `src/data/*.json`. Do not invent offers, clients, or results. Use the company voice (we, our) for services, process, and contact steps.
-- Representative engagements show a problem, approach, expected outcomes, and measures. Never call them case studies or results, and never add metrics to them. Only `case-study` entries carry metrics.
-- Tools are hidden when the engagement tool list is empty. Do not show placeholder tool names or credentials.
+- Concept projects and technical demonstrations show a problem, scope, approach, expected outcomes, and measures. Never label them as completed client work, never add fabricated metrics, and keep the "Concept project" or "Technical demonstration" chip visible.
+- Tools are hidden when the tool list is empty. Only list tools genuinely used in the demonstration; no placeholder tool names or credentials.
 - Contact placeholders stay hidden or gated by `isConfigured`. A placeholder email must not open a mailto draft to a fake inbox.
-- Case studies stay anonymous by category and industry. Testimonials are attributed by role and company. The current testimonial section is labeled as marketing feedback until verified IT quotes exist.
+- Do not display testimonials or client results unless they are real, verified, and approved. The previous unverified marketing testimonial slider has been removed.
 
 ## Accessibility
 
@@ -87,8 +87,8 @@
 - `src/App.tsx`: shell, skip link, route effects, lazy route loading, header and footer.
 - `src/components/layout/`: `Header`, `Footer`.
 - `src/components/atoms/BrandMark.tsx`: logo image.
-- `src/components/sections/`: `PageHeader`, `HeroSection`, `ServicesGrid`, `EngagementBlueprint`, `FeaturedEngagement`, `TestimonialSlider`, `ContactCTA`, `ServiceDirectory`.
+- `src/components/sections/`: `PageHeader`, `HeroSection`, `ServicesGrid`, `EngagementBlueprint`, `FeaturedEngagement`, `ContactCTA`, `ServiceDirectory`.
 - `src/pages/`: `index.tsx`, `about.tsx`, `services.tsx`, `portfolio.tsx`, `contact.tsx`.
-- `src/data/`: `site.ts`, `services.ts`, `work.ts`, `services.json`, `portfolio.json`, `skills.json`, `testimonials.json`.
+- `src/data/`: `site.ts`, `services.ts`, `work.ts`, `services.json`, `portfolio.json`, `skills.json`.
 - `vite.config.ts`: Pages base, site URL metadata injection, generated `robots.txt` and `sitemap.xml`, production build settings.
 - `.github/workflows/deploy.yml`: GitHub Pages build and deployment workflow.

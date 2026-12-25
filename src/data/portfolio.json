@@ -2,162 +2,215 @@
   "work": [
     {
       "id": 1,
-      "slug": "cloud-devops-engagement",
-      "kind": "engagement",
-      "discipline": "it",
-      "featured": true,
-      "title": "From fragile releases to a pipeline your team owns",
-      "service": "Cloud & DevOps",
-      "serviceSlug": "cloud-and-devops",
-      "summary": "A practical path from slow, manual releases to cloud infrastructure your team can run and improve.",
-      "problem": "Slow or fragile releases, unclear hosting costs, manual deployments, and infrastructure that becomes harder to maintain as the team grows.",
+      "slug": "restaurant-hospitality-digital-presence",
+      "kind": "concept",
+      "label": "Concept project",
+      "discipline": "marketing",
+      "category": "Hospitality",
+      "featured": false,
+      "title": "Restaurant & Hospitality Digital Presence",
+      "service": "Website Development",
+      "serviceSlug": "website-development",
+      "summary": "A concept project showing how a restaurant can bring its website, local search presence, social channels, and content into one coherent digital presence.",
+      "problem": "A restaurant that relies on word of mouth and an outdated website loses enquiries to competitors that appear clearly in local search and on social. Menus, opening hours, and booking options are hard to find, and social posts are irregular.",
+      "scope": [
+        "Responsive website with menu, location, opening hours, and clear reservation or order calls to action",
+        "Local SEO foundation covering business listing setup, location metadata, and structured data",
+        "Social media content calendar with post themes and a publishing cadence",
+        "Content plan for menu highlights, offers, and guest-facing updates"
+      ],
       "approach": [
         {
-          "title": "Review the current setup",
-          "detail": "Look at how the system is hosted, deployed, monitored, and maintained today."
+          "title": "Map the guest journey",
+          "detail": "List the questions guests ask before visiting, such as menu, hours, location, and booking, and where they currently look for answers."
         },
         {
-          "title": "Design a practical cloud architecture",
-          "detail": "Shape the setup around the current system and where it needs to go next."
+          "title": "Build the website around those answers",
+          "detail": "Structure a fast, mobile-first site so each common question is one tap away and every page leads to a reservation, order, or call."
         },
         {
-          "title": "Automate build and deployment",
-          "detail": "Put repeatable pipelines in place so releases do not depend on manual steps."
+          "title": "Set the local search foundation",
+          "detail": "Complete the business listing, keep details consistent across the site, and add structured data so search engines can read the essentials."
         },
         {
-          "title": "Add monitoring, backups, and cost reviews",
-          "detail": "Set up the checks and routines that keep the system reliable as it changes."
+          "title": "Plan social and content on a calendar",
+          "detail": "Agree content themes and a realistic posting rhythm so updates are planned rather than reactive."
         }
       ],
       "outcomes": [
-        "More reliable releases",
-        "Fewer manual operations",
-        "Clearer cost visibility",
-        "Infrastructure that can scale"
+        "A website that answers common guest questions quickly",
+        "A consistent local search listing",
+        "A repeatable social and content calendar",
+        "Clear paths from search or social to a reservation or order"
       ],
       "measures": [
-        "Release frequency",
-        "Failed releases",
-        "Manual steps removed",
-        "Hosting cost visibility"
+        "Local search visibility",
+        "Calls and direction requests",
+        "Reservation or order enquiries",
+        "Content publishing consistency"
       ],
       "tools": []
     },
     {
-      "id": 1,
-      "title": "Scaling a beauty brand profitably",
-      "slug": "project-1",
-      "category": "E-commerce",
-      "industry": "Beauty & Personal Care",
-      "summary": "A beauty and personal care brand was facing rising acquisition costs as it increased monthly spend. A sharper testing and retargeting system changed the trajectory.",
-      "detailedStory": "The brand was struggling with rising acquisition costs while increasing its monthly budget. After 90 days of optimization, cost per acquisition fell while conversion rate doubled through advanced creative testing and audience refinement.\n\nKey strategies included pixel-based retargeting layers, deploying 15+ ad variations simultaneously for statistical significance, and creating high-converting landing pages built specifically for the product range.",
-      "platformsUsed": [
-        "Meta Ads",
-        "Google Search"
-      ],
-      "keyLearnings": "The biggest gains came from testing scarcity and social proof in ad creative while segmenting audiences by past conversion behavior.",
-      "metrics": [
-        {
-          "value": "1.5x",
-          "label": "Return on ad spend"
-        },
-        {
-          "value": "-32%",
-          "label": "Cost per acquisition"
-        },
-        {
-          "value": "$10K to $25K",
-          "label": "Monthly ad budget"
-        }
-      ],
-      "kind": "case-study",
-      "discipline": "marketing",
-      "featured": false
-    },
-    {
       "id": 2,
-      "title": "A predictable pipeline for a B2B SaaS team",
-      "slug": "project-2",
-      "category": "SaaS",
-      "industry": "Software & Technology",
-      "summary": "A B2B SaaS team needed to grow its pipeline without losing control of cost per lead. LinkedIn and Meta campaigns paired precise targeting with copy tested for decision-makers.",
-      "detailedStory": "This B2B SaaS client needed to expand its professional services while controlling cost per lead. LinkedIn advertising combined with retargeting across Meta produced a steadier pipeline at scale while beating the target cost per acquisition.\n\nThe approach combined highly specific interest-based targeting with custom audiences built from past converters, A/B tested headline and body copy, and landing page messaging designed for B2B decision-making journeys.",
-      "platformsUsed": [
-        "LinkedIn Ads",
-        "Meta Ads"
+      "slug": "ecommerce-brand-digital-marketing",
+      "kind": "concept",
+      "label": "Concept project",
+      "discipline": "marketing",
+      "category": "E-commerce",
+      "featured": false,
+      "title": "E-commerce Brand & Digital Marketing",
+      "service": "Ecommerce Solutions",
+      "serviceSlug": "ecommerce-solutions",
+      "summary": "A concept project showing how a small online store can align its storefront, brand voice, content, and social presence to turn visitors into repeat customers.",
+      "problem": "A new e-commerce brand can have a working store and still struggle to sell. Product pages read like a catalogue, social posts are inconsistent, and there is no clear content plan connecting what customers ask to what the brand publishes.",
+      "scope": [
+        "Storefront review covering product page structure, navigation, and checkout clarity",
+        "Brand voice and messaging guide for product descriptions and social channels",
+        "Social media management plan with content pillars and a publishing calendar",
+        "Content strategy for product education, customer questions, and campaign support",
+        "Influencer outreach brief and a simple follow-up routine"
       ],
-      "keyLearnings": "B2B buyers responded best to problem-aware messaging with specific ROI examples and clear pricing over generic growth narratives.",
-      "metrics": [
+      "approach": [
         {
-          "value": "18%",
-          "label": "Better than target CPA"
+          "title": "Review the storefront and customer questions",
+          "detail": "Walk through the buying journey from product discovery to checkout and note where information is missing or unclear."
         },
         {
-          "value": "$50K",
-          "label": "Monthly ad spend"
+          "title": "Define the brand voice",
+          "detail": "Write a short messaging guide so product pages, emails, and social posts sound consistent."
+        },
+        {
+          "title": "Build the content and social plan",
+          "detail": "Group content around customer questions and product benefits, then map it to a practical publishing calendar."
+        },
+        {
+          "title": "Prepare creator collaboration",
+          "detail": "Draft influencer briefs and a follow-up routine so creator content stays on brand and supports launches."
         }
       ],
-      "kind": "case-study",
-      "discipline": "marketing",
-      "featured": false
+      "outcomes": [
+        "Product pages that explain the value of each item clearly",
+        "A consistent brand voice across the store and social channels",
+        "A content calendar the team can keep running",
+        "A clear process for working with creators and influencers"
+      ],
+      "measures": [
+        "Product page conversion rate",
+        "Add-to-cart rate",
+        "Social engagement and follower growth",
+        "Repeat purchase rate"
+      ],
+      "tools": []
     },
     {
       "id": 3,
-      "title": "Taking a wellness brand from first test to scale",
-      "slug": "project-3",
-      "category": "Health & Wellness",
-      "industry": "Digital Health",
-      "summary": "A digital health brand started with a lean test budget and scaled through systematic creative testing, high-value lookalike audiences, and continuous funnel optimization.",
-      "detailedStory": "Starting with a lean monthly budget, this health and wellness brand scaled through systematic creative testing, audience development, and funnel optimization. After 6 months of iterative improvement, monthly spend reached its target while maintaining strong ROAS.\n\nThe team built pixel-based tracking from the start, developed rapid A/B testing frameworks for ad creatives, implemented lookalike audiences based on high-LTV converters, and continuously optimized landing page elements for conversion velocity.",
-      "platformsUsed": [
-        "Meta Ads",
-        "Google YouTube"
+      "slug": "business-workflow-automation",
+      "kind": "demonstration",
+      "label": "Technical demonstration",
+      "discipline": "it",
+      "category": "Business Automation",
+      "featured": false,
+      "title": "Business Workflow Automation",
+      "service": "Workflow Automation",
+      "serviceSlug": "workflow-automation",
+      "summary": "A technical demonstration showing how enquiries from a website form can be captured, qualified, routed, and followed up without manual copy and paste between tools.",
+      "problem": "Enquiries arrive by email, website forms, phone calls, and social messages. Someone copies each one into a spreadsheet or inbox, follow-up depends on memory, and leads go cold or get missed.",
+      "scope": [
+        "Web form capture with validation and basic spam protection",
+        "Lead routing that tags enquiries by service and location",
+        "Automated acknowledgement and follow-up sequence",
+        "Team notifications when a new lead needs attention",
+        "Simple pipeline view showing lead status and source"
       ],
-      "keyLearnings": "Health audiences responded to social proof and authority-building content that established credibility early, while staying aligned with platform tone guidelines.",
-      "metrics": [
+      "approach": [
         {
-          "value": "2.1x",
-          "label": "Return on ad spend"
+          "title": "Map the current lead flow",
+          "detail": "Trace how an enquiry moves from first contact to a booked conversation and mark every manual step."
         },
         {
-          "value": "-45%",
-          "label": "Cost per acquisition"
+          "title": "Design the target workflow",
+          "detail": "Define what counts as a qualified lead, who owns each stage, and which updates should happen automatically."
         },
         {
-          "value": "$500 to $120K",
-          "label": "Monthly ad budget"
+          "title": "Connect the tools",
+          "detail": "Wire the form, inbox, pipeline, and follow-up messages together with clear error alerts when a step fails."
+        },
+        {
+          "title": "Review and refine",
+          "detail": "Check real enquiries against the flow, confirm notifications reach the right people, and adjust routing rules."
         }
       ],
-      "kind": "case-study",
-      "discipline": "marketing",
-      "featured": false
+      "outcomes": [
+        "Every enquiry recorded in one place",
+        "Faster first response and consistent follow-up",
+        "Clear ownership for each lead",
+        "A visible pipeline with status and source"
+      ],
+      "measures": [
+        "Response time to new enquiries",
+        "Leads captured and routed",
+        "Follow-up completion rate",
+        "Manual admin steps removed"
+      ],
+      "tools": []
     },
     {
       "id": 4,
-      "title": "Qualified leads for a FinTech advisory firm",
-      "slug": "project-4",
-      "category": "Financial Services",
-      "industry": "FinTech",
-      "summary": "A FinTech firm needed qualified decision-maker leads for its investment advisory services. Search intent, senior-level LinkedIn targeting, and credential-led landing pages built a more predictable pipeline.",
-      "detailedStory": "This FinTech company required qualified B2B leads for its investment advisory services. Coordinated campaigns across Google Search intent and Meta's professional audiences delivered a predictable pipeline of decision-maker qualified prospects.\n\nThe strategy involved keyword research into high-intent financial service terms, precision LinkedIn targeting at VP+ level executives, and conversion-optimized landing pages with relevant case studies and credential verification.",
-      "platformsUsed": [
-        "Google Search",
-        "LinkedIn Ads"
+      "slug": "cloud-infrastructure-devops",
+      "kind": "demonstration",
+      "label": "Technical demonstration",
+      "discipline": "it",
+      "category": "Cloud & DevOps",
+      "featured": true,
+      "title": "Cloud Infrastructure & DevOps",
+      "service": "Cloud & DevOps",
+      "serviceSlug": "cloud-and-devops",
+      "summary": "A technical demonstration of a containerised deployment workflow that moves an application from code commit to a running environment through a repeatable CI/CD pipeline.",
+      "problem": "Applications deployed by copying files onto a server or running manual steps are slow to release and hard to roll back. Environments drift, configuration is unclear, and no one is sure what changed.",
+      "scope": [
+        "Cloud architecture split into separate application and database services",
+        "Docker images and Compose configuration for local and production parity",
+        "CI/CD pipeline that runs checks, builds the image, and deploys on merge",
+        "Reverse proxy and TLS setup for a custom domain",
+        "Monitoring, log checks, and a backup routine"
       ],
-      "keyLearnings": "Success depended on prioritizing audience quality over volume, using clear credential checks in lead capture, and following up with content matched to each prospect's industry.",
-      "metrics": [
+      "approach": [
         {
-          "value": "1.25x",
-          "label": "Return on ad spend"
+          "title": "Design the environment",
+          "detail": "Shape the setup around the application's real needs, keeping services small and costs visible from the start."
         },
         {
-          "value": "-28%",
-          "label": "Cost per acquisition"
+          "title": "Containerise the application",
+          "detail": "Package the app and its dependencies into Docker images with a Compose setup that behaves the same locally and in production."
+        },
+        {
+          "title": "Automate build and deployment",
+          "detail": "Connect a CI/CD pipeline so merges run checks, build images, and deploy without manual steps."
+        },
+        {
+          "title": "Add monitoring, backups, and cost reviews",
+          "detail": "Set up health checks, log review, backup jobs, and a simple routine to watch usage and spend."
         }
       ],
-      "kind": "case-study",
-      "discipline": "marketing",
-      "featured": false
+      "outcomes": [
+        "More reliable releases",
+        "Faster, repeatable deployments",
+        "Fewer manual operations",
+        "Infrastructure that can scale"
+      ],
+      "measures": [
+        "Deployment frequency",
+        "Failed deployments",
+        "Recovery time",
+        "Hosting cost visibility"
+      ],
+      "tools": [
+        "Docker",
+        "Docker Compose",
+        "GitHub Actions",
+        "Nginx"
+      ]
     }
   ]
 }

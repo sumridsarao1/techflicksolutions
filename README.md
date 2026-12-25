@@ -52,7 +52,7 @@ techflicksolutions/
 │   ├── components/
 │   │   ├── atoms/           BrandMark
 │   │   ├── layout/          Header, Footer
-│   │   └── sections/        Hero, services, engagement blueprint, testimonial, CTA, directory, page header
+│   │   └── sections/        Hero, services, project blueprint, CTA, directory, page header
 │   ├── data/                site.ts, typed data helpers, and JSON content files
 │   ├── hooks/               useTheme with MUI ThemeProvider
 │   ├── pages/               Home, About, Services, Work, Contact
@@ -70,30 +70,29 @@ The site uses a custom MUI theme with Archivo, cobalt primary actions, cool neut
 
 ### Page Summary
 
-- **Home:** hero with one Workflow Automation example, six-row service overview, Cloud & DevOps representative engagement, one marketing testimonial at a time, compact closing action.
+- **Home:** hero with one Workflow Automation concept example, six-row service overview, featured Cloud Infrastructure & DevOps technical demonstration, compact closing action.
 - **About:** working principles, capabilities accordions grouped by IT services and Digital marketing, experience figures, and marketing certifications.
 - **Services:** all 15 services in two accordion groups, IT services and Digital marketing, with deep links and visible descriptions on mobile.
-- **Work:** URL-synced discipline filters, a Cloud & DevOps representative engagement, and four digital marketing case studies.
+- **Work:** URL-synced discipline filters and four concept projects and technical demonstrations: two digital marketing concepts and two IT demonstrations.
 - **Contact:** what happens next, MUI form with inline validation, indicative budget select, service interest checkboxes from `services.json`, and an honest mailto handoff.
 
 ## Content and Placeholders
 
-The site is complete with placeholder configuration where real business details are still needed. No client results, tools, or testimonials are fabricated for the IT engagement.
+The portfolio presents concept projects and technical demonstrations only. No client identities, testimonials, or client results are shown.
 
 ### Fill before launch
 
-- `src/data/site.ts`: replace `contact.email` (`your-email@example.com`) and add `phone`, `instagram`, and `linkedin` when available. Empty or `example.com` values are hidden or disabled. The contact form prepares a `mailto:` draft only when the email passes `isConfigured`.
-- `src/data/portfolio.json`: the Cloud & DevOps entry is a representative engagement, not a client case study. Add confirmed `tools` to the engagement to show the tools block. If you have a real IT engagement, replace the entry and change its label and kind only when the details are real.
-- Testimonials: the current quotes are all marketing feedback and the Home section is labeled accordingly. Confirm each quote is approved and accurate, or replace it. Add a verified IT quote and update the section heading when one is available.
-- Confirm the marketing case-study figures before publishing, especially the `1.5x` and `1.25x` return-on-ad-spend values and the monthly budget ranges. Older source files had conflicting values; the current metric set omits the unclear `85% ROAS` and `$30K monthly revenue` figures.
+- `src/data/site.ts`: contact email and Instagram are configured; `phone` and `linkedin` are intentionally hidden until available. Empty or `example.com` values are hidden or disabled. The contact form prepares a `mailto:` draft only when the email passes `isConfigured`.
+- `src/data/portfolio.json`: all four projects are concept projects or technical demonstrations. If a real, verifiable client project becomes available, add it as a new entry with accurate details and a matching label. Do not add metrics or claims that have not been confirmed.
+- `src/data/skills.json`: confirm the experience figures and certifications before publishing.
 
 ### How the content is modeled
 
-- Services, capabilities, and testimonials live in `src/data/services.json`, `src/data/skills.json`, and `src/data/testimonials.json`. Typed helpers in `src/data/services.ts` expose the service list and groups.
-- Work lives in one `work` array in `src/data/portfolio.json`, typed by `src/data/work.ts`. Each item has `kind` (`engagement` or `case-study`), `discipline` (`it` or `marketing`), and `featured`.
-- Engagements have a problem, approach steps, expected outcomes, measures, and optional tools. They do not carry metrics. Only `case-study` items carry metrics.
-- The Home featured section and Work page share `EngagementBlueprint`, so the representative engagement stays consistent across surfaces.
-- Work filters sync with `?discipline=it` and `?discipline=marketing`. The default view shows all five entries.
+- Services and capabilities live in `src/data/services.json` and `src/data/skills.json`. Typed helpers in `src/data/services.ts` expose the service list and groups.
+- Work lives in one `work` array in `src/data/portfolio.json`, typed by `src/data/work.ts`. Each project has `kind` (`concept` or `demonstration`), a visible `label`, `discipline` (`it` or `marketing`), `category`, and `featured`.
+- Each project has a problem, scope, approach steps, expected outcomes, measures, and optional tools. Measures are described as what would be tracked, never as reported results.
+- The Home featured section uses `EngagementBlueprint` for the featured project; the Work page uses it for the featured project and compact cards for the rest.
+- Work filters sync with `?discipline=it` and `?discipline=marketing`. The default view shows all four projects.
 
 ## Deployment
 

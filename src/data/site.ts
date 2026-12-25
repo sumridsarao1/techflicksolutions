@@ -7,14 +7,13 @@ export const site = {
   logoLarge: `${base}brand/techflick-mark-192.png`,
   logoFull: `${base}brand/techflick-solutions-logo.jpg`,
   /**
-   * Placeholder contact details. Add real channels here before launch.
-   * Empty or example.com values are hidden, and the contact form shows a
-   * notice instead of opening a draft to a placeholder inbox.
+   * Contact channels. Empty or example.com values are hidden, and the contact
+   * form shows a notice instead of opening a draft to a placeholder inbox.
    */
   contact: {
-    email: 'your-email@example.com',
+    email: 'contact@techflicksolutions.com',
     phone: '',
-    instagram: '',
+    instagram: 'https://www.instagram.com/techflicksolutions/',
     linkedin: '',
   },
 };
