@@ -56,7 +56,7 @@
 
 - **Home:** four blocks. Hero with one Workflow Automation concept example card, six-row service overview covering all service families, featured Cloud Infrastructure & DevOps technical demonstration with a visible process, compact closing action. No stats band, no testimonials, and no separate services directory.
 - **Services:** shared `PageHeader` and all 15 services in two accordion groups, IT services and Digital marketing. Each opens the problem, how we work, and value delivered. Deep links such as `#/services#cloud-and-devops` open and scroll to the service; group anchors such as `#/services#it-services` scroll to the group.
-- **About:** compact intro, two working principles, capabilities accordions with IT categories first, experience metrics and marketing certifications in one paper.
+- **About:** compact intro, two working principles, capabilities accordions with IT categories first, handover checklist and marketing certifications in one paper.
 - **Work:** shared `PageHeader`, discipline pill filters (All, IT services, Digital marketing), the featured technical demonstration blueprint, then three compact concept and demonstration cards with scope, expected outcomes, measures, approach accordions, and optional tools. Filters sync with `?discipline=it` and `?discipline=marketing`.
 - **Contact:** what happens next, MUI form with inline validation, indicative budget select, service interest checkboxes derived from `services.json`, a clear notice when email is not configured, and an honest status message after submit.
 

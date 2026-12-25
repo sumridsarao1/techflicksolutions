@@ -8,11 +8,6 @@ import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import { getService } from '../../data/services';
 
-const facts = [
-  { value: '10+', label: 'years active' },
-  { value: '60+', label: 'clients served' },
-];
-
 function ExampleEngagementCard() {
   const service = getService('workflow-automation');
   if (!service) return null;
@@ -151,20 +146,6 @@ export default function HeroSection() {
               <Button variant="outlined" size="large" component={RouterLink} to="/portfolio">
                 See how we work
               </Button>
-            </Stack>
-
-            <Stack
-              direction="row"
-              sx={{ flexWrap: 'wrap', columnGap: 3, rowGap: 1, mt: 4 }}
-            >
-              {facts.map((fact) => (
-                <Typography key={fact.label} variant="body2" color="text.secondary">
-                  <Box component="span" sx={{ color: 'text.primary', fontWeight: 700 }}>
-                    {fact.value}
-                  </Box>{' '}
-                  {fact.label}
-                </Typography>
-              ))}
             </Stack>
           </Box>
 

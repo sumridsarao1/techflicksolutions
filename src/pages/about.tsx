@@ -26,7 +26,25 @@ interface Certification {
 
 const skills = skillsData.skills as SkillGroup[];
 const certifications = skillsData.certifications as Certification[];
-const experienceSummary = skillsData.experienceSummary;
+
+const handoverItems = [
+  {
+    title: 'A clear scope.',
+    body: 'The problem, the approach, and how progress will be measured.',
+  },
+  {
+    title: 'A usable first phase.',
+    body: 'A working release, a live setup, or a prioritized roadmap, depending on the work.',
+  },
+  {
+    title: 'The controls that keep it running.',
+    body: 'Monitoring, backups, tracking, and access where they apply.',
+  },
+  {
+    title: 'Handover notes and a clear owner.',
+    body: 'What is in place, what happens next, and who is responsible for it.',
+  },
+];
 
 const principles = [
   {
@@ -39,12 +57,6 @@ const principles = [
     body: 'Every engagement starts with a clear target, whether that is faster delivery, hours saved, or cost per acquisition. We report against it.',
     icon: BarChart3,
   },
-];
-
-const experienceStats = [
-  { value: `${experienceSummary.yearsActive}+`, label: 'Years active' },
-  { value: `${experienceSummary.clientsServed}+`, label: 'Clients served' },
-  { value: experienceSummary.totalManagementBudget, label: 'Marketing ad budget managed' },
 ];
 
 export default function About() {
@@ -192,11 +204,14 @@ export default function About() {
 
       <Box
         component="section"
-        id="experience"
+        id="handover"
         sx={{ pt: { xs: 6, md: 8 }, pb: { xs: 3, md: 4 }, scrollMarginTop: '84px' }}
       >
         <Container maxWidth="lg">
-          <Typography variant="h2">Experience and certifications</Typography>
+          <Typography variant="h2">What you should have at handover</Typography>
+          <Typography color="text.secondary" sx={{ mt: 1.5, maxWidth: 620 }}>
+            The tools differ by service. The handover should still leave you with:
+          </Typography>
 
           <Paper
             elevation={0}
@@ -212,25 +227,17 @@ export default function About() {
             <Box
               sx={{
                 display: 'grid',
-                gridTemplateColumns: { xs: '1fr', sm: 'repeat(3, minmax(0, 1fr))' },
+                gridTemplateColumns: { xs: '1fr', sm: 'repeat(2, minmax(0, 1fr))' },
                 gap: { xs: 3, md: 4 },
               }}
             >
-              {experienceStats.map((stat) => (
-                <Box key={stat.label}>
-                  <Typography
-                    component="p"
-                    sx={{
-                      fontWeight: 700,
-                      fontSize: { xs: '1.625rem', md: '2rem' },
-                      letterSpacing: '-0.04em',
-                      lineHeight: 1.1,
-                    }}
-                  >
-                    {stat.value}
+              {handoverItems.map((item) => (
+                <Box key={item.title} sx={{ minWidth: 0 }}>
+                  <Typography component="h3" variant="h4" sx={{ fontWeight: 700 }}>
+                    {item.title}
                   </Typography>
                   <Typography variant="body2" color="text.secondary" sx={{ mt: 0.75 }}>
-                    {stat.label}
+                    {item.body}
                   </Typography>
                 </Box>
               ))}

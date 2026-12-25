@@ -71,7 +71,7 @@ The site uses a custom MUI theme with Archivo, cobalt primary actions, cool neut
 ### Page Summary
 
 - **Home:** hero with one Workflow Automation concept example, six-row service overview, featured Cloud Infrastructure & DevOps technical demonstration, compact closing action.
-- **About:** working principles, capabilities accordions grouped by IT services and Digital marketing, experience figures, and marketing certifications.
+- **About:** working principles, capabilities accordions grouped by IT services and Digital marketing, handover checklist, and marketing certifications.
 - **Services:** all 15 services in two accordion groups, IT services and Digital marketing, with deep links and visible descriptions on mobile.
 - **Work:** URL-synced discipline filters and four concept projects and technical demonstrations: two digital marketing concepts and two IT demonstrations.
 - **Contact:** what happens next, MUI form with inline validation, indicative budget select, service interest checkboxes from `services.json`, and an honest mailto handoff.
@@ -84,7 +84,7 @@ The portfolio presents concept projects and technical demonstrations only. No cl
 
 - `src/data/site.ts`: contact email and Instagram are configured; `phone` and `linkedin` are intentionally hidden until available. Empty or `example.com` values are hidden or disabled. The contact form prepares a `mailto:` draft only when the email passes `isConfigured`.
 - `src/data/portfolio.json`: all four projects are concept projects or technical demonstrations. If a real, verifiable client project becomes available, add it as a new entry with accurate details and a matching label. Do not add metrics or claims that have not been confirmed.
-- `src/data/skills.json`: confirm the experience figures and certifications before publishing.
+- `src/data/skills.json`: confirm the certification details are accurate and current before publishing.
 
 ### How the content is modeled
 
