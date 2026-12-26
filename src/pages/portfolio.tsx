@@ -105,86 +105,119 @@ function ProjectCard({ project }: { project: Project }) {
       aria-labelledby={titleId}
       elevation={0}
       sx={{
-        p: { xs: 2.5, md: 3 },
+        p: { xs: 2.5, md: 4 },
         borderRadius: 4,
         border: 1,
         borderColor: 'divider',
         bgcolor: 'background.paper',
-        display: 'flex',
-        flexDirection: 'column',
-        gap: 2.25,
-        minWidth: 0,
+        display: 'grid',
+        gridTemplateColumns: {
+          xs: 'minmax(0, 1fr)',
+          md: 'minmax(0, 0.92fr) minmax(0, 1.08fr)',
+        },
+        columnGap: { md: 5 },
+        rowGap: 2.25,
+        alignItems: 'start',
       }}
     >
-      <Box>
-        <Chip label={project.category} size="small" sx={{ bgcolor: 'tonal', color: 'text.secondary' }} />
-      </Box>
-
-      <Typography id={titleId} component="h3" variant="h3">
-        {project.title}
-      </Typography>
-
-      <Typography variant="body2" color="text.secondary" sx={{ maxWidth: 640 }}>
-        {project.summary}
-      </Typography>
-
-      <Box>
-        <Typography component="h4" variant="h4" sx={{ fontWeight: 700 }}>
-          The problem
-        </Typography>
-        <Typography variant="body2" color="text.secondary" sx={{ mt: 0.75 }}>
-          {project.problem}
-        </Typography>
-      </Box>
-
-      <Box>
-        <Typography component="h4" variant="h4" sx={{ fontWeight: 700 }}>
-          What we implemented
-        </Typography>
-        <BulletList items={project.implemented} />
-      </Box>
-
-      <Box>
-        <Typography component="h4" variant="h4" sx={{ fontWeight: 700 }}>
-          What it does today
-        </Typography>
-        <BulletList items={project.outcomes} />
-      </Box>
-
-      {project.stack.length > 0 && (
+      <Stack
+        spacing={2.25}
+        sx={{
+          minWidth: 0,
+          gridColumn: { md: '1' },
+          gridRow: { md: '1' },
+        }}
+      >
         <Box>
-          <Typography component="h4" variant="h4" sx={{ fontWeight: 700, mb: 1.25 }}>
-            Stack
-          </Typography>
-          <Stack direction="row" sx={{ flexWrap: 'wrap', gap: 1 }}>
-            {project.stack.map((item) => (
-              <Chip
-                key={item}
-                label={item}
-                size="small"
-                variant="outlined"
-                sx={{ borderColor: 'divider', color: 'text.secondary' }}
-              />
-            ))}
-          </Stack>
+          <Chip label={project.category} size="small" sx={{ bgcolor: 'tonal', color: 'text.secondary' }} />
         </Box>
-      )}
 
-      <Box>
-        <Button
-          variant="outlined"
-          size="small"
-          component={RouterLink}
-          to={`/services#${project.serviceSlug}`}
-          sx={{ alignSelf: 'flex-start' }}
-        >
-          Explore {project.service}
-        </Button>
+        <Typography id={titleId} component="h3" variant="h3">
+          {project.title}
+        </Typography>
+
+        <Typography variant="body2" color="text.secondary" sx={{ maxWidth: 640 }}>
+          {project.summary}
+        </Typography>
+      </Stack>
+
+      <Box
+        sx={{
+          minWidth: 0,
+          display: 'grid',
+          gap: 2.25,
+          gridColumn: { md: '2' },
+          gridRow: { md: '1 / span 2' },
+          borderLeft: { md: 1 },
+          borderColor: { md: 'divider' },
+          pl: { md: 4 },
+        }}
+      >
+        <Box>
+          <Typography component="h4" variant="h4" sx={{ fontWeight: 700 }}>
+            The problem
+          </Typography>
+          <Typography variant="body2" color="text.secondary" sx={{ mt: 0.75 }}>
+            {project.problem}
+          </Typography>
+        </Box>
+
+        <Box>
+          <Typography component="h4" variant="h4" sx={{ fontWeight: 700 }}>
+            What we implemented
+          </Typography>
+          <BulletList items={project.implemented} />
+        </Box>
+
+        <Box>
+          <Typography component="h4" variant="h4" sx={{ fontWeight: 700 }}>
+            What it does today
+          </Typography>
+          <BulletList items={project.outcomes} />
+        </Box>
       </Box>
 
-      <Box sx={{ mt: 'auto' }}>
+      <Stack
+        spacing={2.25}
+        sx={{
+          minWidth: 0,
+          gridColumn: { md: '1' },
+          gridRow: { md: '2' },
+        }}
+      >
+        {project.stack.length > 0 && (
+          <Box>
+            <Typography component="h4" variant="h4" sx={{ fontWeight: 700, mb: 1.25 }}>
+              Stack
+            </Typography>
+            <Stack direction="row" sx={{ flexWrap: 'wrap', gap: 1 }}>
+              {project.stack.map((item) => (
+                <Chip
+                  key={item}
+                  label={item}
+                  size="small"
+                  variant="outlined"
+                  sx={{ borderColor: 'divider', color: 'text.secondary' }}
+                />
+              ))}
+            </Stack>
+          </Box>
+        )}
+
+        <Box>
+          <Button
+            variant="outlined"
+            size="small"
+            component={RouterLink}
+            to={`/services#${project.serviceSlug}`}
+            sx={{ alignSelf: 'flex-start' }}
+          >
+            Explore {project.service}
+          </Button>
+        </Box>
+
         <ProjectApproach project={project} />
-      </Box>
+      </Stack>
     </Paper>
   );
 }
@@ -287,21 +320,11 @@ export default function PortfolioPage() {
             {featured && <EngagementBlueprint project={featured} />}
 
             {rest.length > 0 && (
-              <Box
-                sx={{
-                  display: 'grid',
-                  gridTemplateColumns: {
-                    xs: '1fr',
-                    md: rest.length > 1 ? 'repeat(2, minmax(0, 1fr))' : 'minmax(0, 1fr)',
-                  },
-                  gap: { xs: 2.5, md: 3 },
-                  alignItems: 'start',
-                }}
-              >
+              <Stack spacing={{ xs: 3, md: 4 }}>
                 {rest.map((project) => (
                   <ProjectCard key={project.slug} project={project} />
                 ))}
-              </Box>
+              </Stack>
             )}
           </Stack>
         </Container>
