@@ -70,8 +70,8 @@ The site uses a custom MUI theme with Archivo, cobalt primary actions, cool neut
 
 ### Page Summary
 
-- **Home:** single-column hero, six-row service overview, featured Cloud Infrastructure & DevOps project, compact closing action.
-- **About:** working principles, capabilities accordions grouped by IT services and Digital marketing, handover checklist, and marketing certifications.
+- **Home:** single-column hero with three working promises, six-row service overview, featured Cloud Infrastructure & DevOps project, compact closing action.
+- **About:** working principles, capabilities accordions grouped by IT services and Digital marketing, and the handover checklist.
 - **Services:** all 15 services in two accordion groups, IT services and Digital marketing, with deep links and visible descriptions on mobile.
 - **Work:** URL-synced discipline filters and six selected client projects: four digital marketing and two IT.
 - **Contact:** what happens next, MUI form with inline validation, indicative budget select, service interest checkboxes from `services.json`, and an honest mailto handoff.
@@ -84,7 +84,7 @@ The portfolio presents six selected client projects, kept anonymous by sector, w
 
 - `src/data/site.ts`: contact email and Instagram are configured; `phone` and `linkedin` are intentionally hidden until available. Empty or `example.com` values are hidden or disabled. The contact form prepares a `mailto:` draft only when the email passes `isConfigured`.
 - `src/data/portfolio.json`: six client projects, anonymous by sector, covering four digital marketing and two IT projects. Update copy if any project details change; do not add client names or unverified metrics.
-- `src/data/skills.json`: confirm the certification details are accurate and current before publishing.
+- `src/data/skills.json`: capability categories only; add certifications or experience figures only when they are real and can be verified.
 
 ### How the content is modeled
 

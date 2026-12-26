@@ -18,14 +18,7 @@ interface SkillGroup {
   discipline: string;
 }
 
-interface Certification {
-  name: string;
-  issuer: string;
-  year: number;
-}
-
 const skills = skillsData.skills as SkillGroup[];
-const certifications = skillsData.certifications as Certification[];
 
 const handoverItems = [
   {
@@ -243,32 +236,6 @@ export default function About() {
                     {item.body}
                   </Typography>
                 </Box>
-              ))}
-            </Box>
-
-            <Box sx={{ mt: 4, pt: 3, borderTop: 1, borderColor: 'divider' }}>
-              <Typography component="h3" variant="h4" sx={{ fontWeight: 700, mb: 1 }}>
-                Marketing certifications
-              </Typography>
-              {certifications.map((cert, index) => (
-                <Stack
-                  key={cert.name}
-                  direction={{ xs: 'column', sm: 'row' }}
-                  spacing={0.5}
-                  sx={{
-                    py: 1.25,
-                    borderTop: index === 0 ? 0 : 1,
-                    borderColor: 'divider',
-                    justifyContent: 'space-between',
-                  }}
-                >
-                  <Typography variant="body2" sx={{ fontWeight: 500, color: 'text.primary' }}>
-                    {cert.name}
-                  </Typography>
-                  <Typography variant="body2" color="text.secondary">
-                    {cert.issuer}, {cert.year}
-                  </Typography>
-                </Stack>
               ))}
             </Box>
           </Paper>

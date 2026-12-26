@@ -4,10 +4,30 @@ import Button from '@mui/material/Button';
 import Container from '@mui/material/Container';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
+import { ClipboardCheck, Layers, PackageCheck, type LucideIcon } from 'lucide-react';
 
-const facts = [
-  { value: '10+', label: 'years active' },
-  { value: '60+', label: 'clients served' },
+interface HeroPillar {
+  title: string;
+  body: string;
+  icon: LucideIcon;
+}
+
+const pillars: HeroPillar[] = [
+  {
+    title: 'One partner for tech and marketing',
+    body: 'Systems, websites, automation, and growth under one roof.',
+    icon: Layers,
+  },
+  {
+    title: 'Scope agreed before work starts',
+    body: 'The problem, approach, and measures are defined up front.',
+    icon: ClipboardCheck,
+  },
+  {
+    title: 'Clear handover and ownership',
+    body: 'Working releases, documentation, and a named owner.',
+    icon: PackageCheck,
+  },
 ];
 
 export default function HeroSection() {
@@ -48,19 +68,68 @@ export default function HeroSection() {
           </Button>
         </Stack>
 
-        <Stack
-          direction="row"
-          sx={{ flexWrap: 'wrap', columnGap: 3, rowGap: 1, mt: 4 }}
+        <Box
+          component="ul"
+          sx={{
+            ...{ m: 0, p: 0, listStyle: 'none' },
+            mt: 5,
+            pt: 4,
+            borderTop: 1,
+            borderColor: 'divider',
+            display: 'grid',
+            gridTemplateColumns: { xs: '1fr', sm: 'repeat(3, minmax(0, 1fr))' },
+            gap: { xs: 2.5, md: 4 },
+          }}
         >
-          {facts.map((fact) => (
-            <Typography key={fact.label} variant="body2" color="text.secondary">
-              <Box component="span" sx={{ color: 'text.primary', fontWeight: 700 }}>
-                {fact.value}
-              </Box>{' '}
-              {fact.label}
-            </Typography>
-          ))}
-        </Stack>
+          {pillars.map((pillar) => {
+            const Icon = pillar.icon;
+            return (
+              <Box
+                component="li"
+                key={pillar.title}
+                sx={{
+                  display: 'grid',
+                  gridTemplateColumns: 'auto minmax(0, 1fr)',
+                  gap: 1.5,
+                  alignItems: 'start',
+                }}
+              >
+                <Box
+                  aria-hidden="true"
+                  sx={{
+                    display: 'grid',
+                    placeItems: 'center',
+                    width: 36,
+                    height: 36,
+                    borderRadius: 2,
+                    bgcolor: 'tonalAccent',
+                    color: 'primary.main',
+                    flexShrink: 0,
+                  }}
+                >
+                  <Icon size={18} />
+                </Box>
+                <Box sx={{ minWidth: 0 }}>
+                  <Typography
+                    component="span"
+                    variant="body2"
+                    sx={{ display: 'block', fontWeight: 600, color: 'text.primary' }}
+                  >
+                    {pillar.title}
+                  </Typography>
+                  <Typography
+                    component="span"
+                    variant="body2"
+                    color="text.secondary"
+                    sx={{ display: 'block', mt: 0.25 }}
+                  >
+                    {pillar.body}
+                  </Typography>
+                </Box>
+              </Box>
+            );
+          })}
+        </Box>
       </Container>
     </Box>
   );

@@ -56,9 +56,9 @@
 
 ## Page Composition
 
-- **Home:** four blocks. Single-column hero with headline, summary, two actions, and two experience facts, six-row service overview covering all service families, featured Cloud Infrastructure & DevOps project with a visible delivery process, compact closing action. No hero side card, no testimonials, and no separate services directory.
+- **Home:** four blocks. Single-column hero with headline, summary, two actions, and three working-promise pillars (no unverified counters), six-row service overview covering all service families, featured Cloud Infrastructure & DevOps project with a visible delivery process, compact closing action. No hero side card, no testimonials, and no separate services directory.
 - **Services:** shared `PageHeader` and all 15 services in two accordion groups, IT services and Digital marketing. Each opens the problem, how we work, and value delivered. Deep links such as `#/services#cloud-and-devops` open and scroll to the service; group anchors such as `#/services#it-services` scroll to the group.
-- **About:** compact intro, two working principles, capabilities accordions with IT categories first, handover checklist and marketing certifications in one paper.
+- **About:** compact intro, two working principles, capabilities accordions with IT categories first, and the handover checklist in one paper. No unverified experience counters or certifications.
 - **Work:** shared `PageHeader`, discipline pill filters (All, IT services, Digital marketing), the featured Cloud Infrastructure & DevOps project blueprint, then five compact project cards with the problem, what was implemented, what it does today, stack, and a delivery-steps accordion. Filters sync with `?discipline=it` and `?discipline=marketing`.
 - **Contact:** what happens next, MUI form with inline validation, indicative budget select, service interest checkboxes derived from `services.json`, a clear notice when email is not configured, and an honest status message after submit.
 
