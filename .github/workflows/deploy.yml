@@ -46,6 +46,7 @@ jobs:
       - name: Verify build output
         run: |
           test -f dist/index.html
+          test -f dist/CNAME
           test -f dist/.nojekyll
           test -f dist/og-image.png
           test -f dist/robots.txt

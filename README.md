@@ -95,11 +95,11 @@ The portfolio presents six selected client projects, kept anonymous by sector, w
 
 ## Deployment
 
-The site deploys to GitHub Pages as a project site:
+The site deploys to GitHub Pages at the custom domain:
 
-`https://sumridsarao1.github.io/techflicksolutions/`
+`https://www.techflicksolutions.com/`
 
-`HashRouter` handles all client-side routes and deep links, so GitHub Pages does not need rewrite rules. The build base is `/techflicksolutions/`.
+`public/CNAME` keeps the custom domain bound across Actions deploys. `HashRouter` handles all client-side routes and deep links, so GitHub Pages does not need rewrite rules. The build base is `/`.
 
 ### One-time GitHub setup
 
@@ -114,27 +114,25 @@ The workflow at `.github/workflows/deploy.yml` runs on pushes to `main` and can 
 
 1. Installs dependencies from the lockfile with `npm ci`.
 2. Runs typecheck and the production build.
-3. Verifies the built HTML, Pages marker, social image, robots file, and sitemap.
+3. Verifies the built HTML, Pages marker, custom domain file, social image, robots file, and sitemap.
 4. Uploads `dist` and deploys it to GitHub Pages.
 
 Production builds disable source maps, split non-home routes into separate chunks, and generate `robots.txt`, `sitemap.xml`, canonical metadata, and absolute Open Graph and Twitter image URLs from the configured site URL.
 
 ### Base path and site URL
 
-Defaults live in `vite.config.ts`:
+Defaults live in `vite.config.ts` and target the custom domain:
 
-- `VITE_BASE_PATH`: `/techflicksolutions/`
-- `VITE_SITE_URL`: `https://sumridsarao1.github.io/techflicksolutions/`
+- `VITE_BASE_PATH`: `/`
+- `VITE_SITE_URL`: `https://www.techflicksolutions.com/`
 
-Set either variable locally in the environment or an untracked `.env.production` file. In GitHub Actions, add repository variables with the same names under **Settings > Secrets and variables > Actions > Variables**. Leave them unset to use the project-site defaults. Empty values fall back to the defaults, and supplied values are normalized to include a trailing slash.
+`public/CNAME` pins the GitHub Pages custom domain to `www.techflicksolutions.com` on every deploy. Set either variable locally in the environment or an untracked `.env.production` file. In GitHub Actions, add repository variables with the same names under **Settings > Secrets and variables > Actions > Variables**. Leave them unset to use the custom-domain defaults. Empty values fall back to the defaults, and supplied values are normalized to include a trailing slash.
 
-For a custom domain:
+To deploy to the default GitHub Pages project URL (`https://sumridsarao1.github.io/techflicksolutions/`) instead:
 
-1. Add the domain in **Settings > Pages > Custom domain** and configure DNS with your provider.
-2. Add the repository variable `VITE_BASE_PATH` with value `/`.
-3. Add the repository variable `VITE_SITE_URL` with value `https://your-domain.example/`.
+1. Remove the custom domain in **Settings > Pages > Custom domain** and delete `public/CNAME`.
+2. Add the repository variable `VITE_BASE_PATH` with value `/techflicksolutions/`.
+3. Add the repository variable `VITE_SITE_URL` with value `https://sumridsarao1.github.io/techflicksolutions/`.
 4. Re-run the deployment workflow.
-
-If the repository is renamed, update the default `VITE_BASE_PATH` and `VITE_SITE_URL` in `vite.config.ts`, or override them in the workflow environment.
 
 `public/og-image.png` is the static 1200x630 social preview image. Replace it if the brand or headline changes.

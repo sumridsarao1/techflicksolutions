@@ -1,8 +1,8 @@
 import { defineConfig, loadEnv, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 
-const DEFAULT_BASE_PATH = '/techflicksolutions/';
-const DEFAULT_SITE_URL = 'https://sumridsarao1.github.io/techflicksolutions/';
+const DEFAULT_BASE_PATH = '/';
+const DEFAULT_SITE_URL = 'https://www.techflicksolutions.com/';
 
 function normalizeBasePath(value: string | undefined): string {
   const trimmed = value?.trim();
